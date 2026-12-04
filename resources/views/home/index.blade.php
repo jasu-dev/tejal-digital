@@ -5,13 +5,13 @@
     <meta name="description"
         content="Tejal Digital is a trusted web development agency offering Laravel, WordPress, CRM, e-commerce, API integration & custom web development solutions.">
     <meta name="keywords"
-        content="Web Development Nagaur, Laravel Development Rajasthan, WordPress Theme Development, Custom CRM Rajasthan, E-commerce Development, Web Portals, API Integration India, Custom Admin Dashboards, Website Maintenance, Custom Web Development Agency">
+        content="Web Development Churu, Laravel Development Rajasthan, WordPress Theme Development, Custom CRM Rajasthan, E-commerce Development, Web Portals, API Integration India, Custom Admin Dashboards, Website Maintenance, Custom Web Development Agency">
     <meta name="author" content="Tejal Digital">
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Tejal Digital | Best Web Development Agency">
     <meta property="og:description"
-        content="Custom web apps, Laravel solutions, WordPress development, CRMs, APIs & e-commerce by Tejal Digital. Based in Nagaur, Rajasthan.">
+        content="Custom web apps, Laravel solutions, WordPress development, CRMs, APIs & e-commerce by Tejal Digital. Based in Churu, Rajasthan.">
     <meta property="og:url" content="@siteUrl">
     <meta property="og:image" content="{{ asset('assets/images/og-image.jpg') }}">
     <!-- Twitter Meta Tags -->

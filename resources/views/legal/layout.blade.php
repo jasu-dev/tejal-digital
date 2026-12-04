@@ -36,7 +36,7 @@
                 <h2>Contact us</h2>
                 <p>
                     <strong>Tejal Digital</strong><br>
-                    Shiv Colony, Nagaur, Rajasthan 341001, India<br>
+                    Kalyansar, Churu, Rajasthan 331518, India<br>
                     Email: <a href="mailto:{{ config('staticdata.email') }}">{{ config('staticdata.email') }}</a><br>
                     Phone: <a href="tel:{{ config('staticdata.phone') }}">{{ config('staticdata.phone') }}</a>
                     @if (config('staticdata.udyam_number'))

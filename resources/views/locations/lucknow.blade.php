@@ -70,7 +70,7 @@
         ['title' => 'Direct access to developers.', 'description' => 'You talk to the people building your website, not an account manager.'],
         ['title' => 'Fast and SEO-ready.', 'description' => 'Mobile-first design and search-friendly architecture from day one.'],
         ['title' => 'Support after launch.', 'description' => 'Maintenance, backups and improvements for as long as you need them.'],
-        ['title' => 'Clear communication, wherever you are.', 'description' => 'We are based in Nagaur, Rajasthan and work with Lucknow clients over video calls, phone and WhatsApp, with regular progress updates.'],
+        ['title' => 'Clear communication, wherever you are.', 'description' => 'We are based in Churu, Rajasthan and work with Lucknow clients over video calls, phone and WhatsApp, with regular progress updates.'],
     ];
 
     $projects = [
@@ -132,7 +132,7 @@
         ],
         [
             'question' => 'Do you have an office in Lucknow?',
-            'answer' => 'No. We are based in Nagaur, Rajasthan and serve Lucknow clients remotely through video calls, phone and WhatsApp. You get direct access to your developer throughout the project.',
+            'answer' => 'No. We are based in Churu, Rajasthan and serve Lucknow clients remotely through video calls, phone and WhatsApp. You get direct access to your developer throughout the project.',
         ],
         [
             'question' => 'How long does it take to build a website?',

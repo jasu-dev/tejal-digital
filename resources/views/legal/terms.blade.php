@@ -1,7 +1,7 @@
 @php
     $title = 'Terms & Conditions';
     $description = 'The terms that apply when you use the Tejal Digital website or hire us for website and software development.';
-    $updated = '17 November 2026';
+    $updated = '5 December 2026';
 @endphp
 
 @extends('legal.layout')
@@ -118,7 +118,7 @@
     <section>
         <h2>12. Governing law</h2>
         <p>
-            These terms are governed by the laws of India. Any dispute will be handled by the courts at Nagaur,
+            These terms are governed by the laws of India. Any dispute will be handled by the courts at Churu,
             Rajasthan. We will always try to resolve concerns through a conversation first.
         </p>
     </section>

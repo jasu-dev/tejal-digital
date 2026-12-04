@@ -180,7 +180,7 @@
     $nearby = ['Nokha', 'Sri Dungargarh', 'Lunkaransar', 'Khajuwala', 'Kolayat', 'Deshnok'];
 
     $faqs = [
-        ['question' => 'Do you have an office in Bikaner?', 'answer' => 'No. Tejal Digital is based in Nagaur, Rajasthan, the district next to Bikaner. We serve Bikaner clients through phone, WhatsApp, video calls and shared staging links. Most of our clients across India have never needed an in-person meeting.'],
+        ['question' => 'Do you have an office in Bikaner?', 'answer' => 'No. Tejal Digital is based in Kalyansar, Churu, Rajasthan, the district next to Bikaner. We serve Bikaner clients through phone, WhatsApp, video calls and shared staging links. Most of our clients across India have never needed an in-person meeting.'],
         ['question' => 'How long does it take to build a website?', 'answer' => 'Most business websites take four to eight weeks from the first call to launch. A landing page can be faster. eCommerce stores and custom Laravel applications take longer, and the timeline is written into your quote.'],
         ['question' => 'Who owns the website after it is built?', 'answer' => 'You do. The domain, hosting account, source code, content and all admin logins are registered in your name. There is no lock-in and no licence fee to keep using your own site.'],
         ['question' => 'Will I be able to update the website myself?', 'answer' => 'Yes. Every site we build comes with an admin panel, either WordPress or a custom Laravel dashboard, and a handover session so your staff can change text, images, prices and offers without a developer.'],
@@ -202,15 +202,15 @@
                 'name' => 'Tejal Digital',
                 'url' => \App\Support\SiteUrl::to('/'),
                 'logo' => \App\Support\SiteUrl::to('assets/images/logo.svg'),
-                'description' => 'MSME-registered website and custom software development company based in Nagaur, Rajasthan, serving businesses across India including Bikaner.',
+                'description' => 'MSME-registered website and custom software development company based in Churu, Rajasthan, serving businesses across India including Bikaner.',
                 'telephone' => config('staticdata.phone'),
                 'email' => config('staticdata.email'),
                 'address' => [
                     '@type' => 'PostalAddress',
-                    'streetAddress' => 'Shiv Colony',
-                    'addressLocality' => 'Nagaur',
+                    'streetAddress' => 'Kalyansar',
+                    'addressLocality' => 'Churu',
                     'addressRegion' => 'Rajasthan',
-                    'postalCode' => '341001',
+                    'postalCode' => '331518',
                     'addressCountry' => 'IN',
                 ],
                 'founder' => [
@@ -362,11 +362,11 @@
 
             {{-- Who we are --}}
             <section>
-                <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">A website development partner for Bikaner, based next door in Nagaur</h2>
+                <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">A website development partner for Bikaner, based next door in Churu</h2>
                 <div class="space-y-4 text-foreground/80 leading-relaxed">
                     <p>
                         We will be upfront about one thing first. Tejal Digital does not have an office in Bikaner. We
-                        are based in Nagaur, the neighbouring district, about two hours away by road. Our clients in
+                        are based in Kalyansar in Churu, the neighbouring district. Our clients in
                         Bikaner work with us over phone, WhatsApp and video calls, the same way our clients in
                         <a href="{{ route('locations.lucknow') }}" class="text-primary font-medium hover:underline">Lucknow</a>,
                         Gujarat and other parts of India do.

@@ -96,9 +96,9 @@
                         [
                             'icon' => 'target',
                             'label' => 'Visit Us',
-                            'val' => 'Plot No. 3, Shiv Colony',
-                            'sub' => 'Nagaur, Rajasthan',
-                            'href' => 'https://www.google.com/maps/search/?api=1&query=' . urlencode('Shiv Colony, Nagaur, Rajasthan 341001'),
+                            'val' => 'Kalyansar',
+                            'sub' => 'Churu, Rajasthan 331518',
+                            'href' => 'https://www.google.com/maps/search/?api=1&query=' . urlencode('Kalyansar, Churu, Rajasthan 331518'),
                         ],
                         [
                             'icon' => 'time',

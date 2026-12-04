@@ -192,7 +192,7 @@
                     <ul class="space-y-3">
                         <li class="flex items-center gap-3">
                             <x-icons.map-pin class="h-4 w-4 shrink-0" />
-                            <span>Shiv Colony, Nagaur, RJ, 341001</span>
+                            <span>Kalyansar, Churu, Rajasthan, 331518</span>
                         </li>
                         <li>
                             <a href="tel:+918949714118" class="flex items-center gap-3 transition hover:text-primary">
