@@ -180,6 +180,10 @@
                         class="text-gray-300 hover:text-primary-500 transition-colors text-sm">
                         Website Development in Lucknow
                     </a>
+                    <a href="{{ route('locations.bikaner') }}"
+                        class="text-gray-300 hover:text-primary-500 transition-colors text-sm">
+                        Website Development in Bikaner
+                    </a>
                 </div>
             </div>
             <div class="flex flex-col">

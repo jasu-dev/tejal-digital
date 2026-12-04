@@ -430,6 +430,7 @@
                 <p class="text-foreground/75 leading-relaxed mb-5">
                     We work with businesses across {{ implode(', ', array_slice($areas, 0, -1)) }} and {{ end($areas) }},
                     as well as nearby {{ implode(', ', array_slice($nearby, 0, -1)) }} and {{ end($nearby) }}.
+                    Also serving <a href="{{ route('locations.bikaner') }}" class="text-primary font-medium hover:underline">businesses in Bikaner</a>.
                 </p>
                 <ul class="flex flex-wrap gap-2">
                     @foreach (array_merge($areas, $nearby) as $area)

@@ -52,6 +52,7 @@ Route::view('/refund-policy', 'legal.refund')->name('legal.refund');
 
 // Location landing pages
 Route::view('/website-development-company-in-lucknow', 'locations.lucknow')->name('locations.lucknow');
+Route::view('/website-development-company-in-bikaner', 'locations.bikaner')->name('locations.bikaner');
 
 // Redirects
 Route::redirect('/contact-us', '/contact', 301);
