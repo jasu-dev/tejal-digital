@@ -38,12 +38,15 @@
                     For {{ config('staticdata.experience_years') }}+ years we've helped startups, agencies and growing
                     businesses turn ideas into dependable websites and software.
                 </p>
-                <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <span>Book a Free Consultation</span>
-                        <x-icons.go class="w-4 h-4" />
-                    </x-form.primary-button>
-                </a>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+                    <a href="{{ route('contact') }}">
+                        <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
+                            <span>Book a Free Consultation</span>
+                            <x-icons.go class="w-4 h-4" />
+                        </x-form.primary-button>
+                    </a>
+                    <x-whatsapp-button class="px-7 py-3 rounded-2xl" />
+                </div>
             </div>
             <div class="lg:col-span-3 grid sm:grid-cols-2 gap-5">
                 @foreach ($reasons as $reason)
@@ -60,17 +63,17 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <a href="{{ route('contact') }}"
-                class="group w-full p-5 rounded-2xl border border-border bg-card hover:border-primary/40 transition-colors text-left flex items-center gap-4 relative overflow-hidden"
+            <a href="{{ config('staticdata.whatsapp_url') }}" target="_blank" rel="noopener"
+                class="group w-full p-5 rounded-2xl border border-border bg-card hover:border-[#118545]/40 transition-colors text-left flex items-center gap-4 relative overflow-hidden"
                 data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
-                <span class="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                    <x-icons.time class="w-5 h-5 text-primary" />
+                <span class="w-11 h-11 rounded-full bg-[#118545] flex items-center justify-center shrink-0">
+                    <x-icons.whatsapp class="w-5 h-5 text-white" />
                 </span>
                 <div class="flex-1">
-                    <p class="font-semibold">Schedule a Call</p>
-                    <p class="text-sm text-muted-foreground">Pick a time that works for you</p>
+                    <p class="font-semibold">WhatsApp Us</p>
+                    <p class="text-sm text-muted-foreground">Chat with the developer</p>
                 </div>
-                <x-icons.go class="w-4 h-4 text-primary group-hover:translate-x-1 transition-transform" />
+                <x-icons.go class="w-4 h-4 text-[#118545] group-hover:translate-x-1 transition-transform" />
             </a>
             <a href="tel:{{ config('staticdata.phone') }}"
                 class="group w-full p-5 rounded-2xl border border-border bg-card hover:border-primary/40 transition-colors text-left flex items-center gap-4 relative overflow-hidden"

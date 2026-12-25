@@ -60,17 +60,12 @@
         </p>
         <div class="flex flex-col justify-center sm:flex-row gap-4 mt-8">
             <a href="#contactForm">
-                <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                     <span>Schedule a Call</span>
                     <x-icons.go class="w-4 h-4" />
                 </x-form.primary-button>
             </a>
-            <a href="{{ config('staticdata.whatsapp_url') }}">
-                <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                    <x-icons.whatsapp class="w-4 h-4" />
-                    <span>Start a Chat</span>
-                </x-form.secondary-button>
-            </a>
+            <x-whatsapp-button class="px-7 py-3 rounded-2xl" />
         </div>
     </section>
     {{-- Contact Options --}}
@@ -142,7 +137,7 @@
         </div>
     </section>
     {{-- Contact Form --}}
-    <section class="py-10 sm:py-14 px-3 sm:px-6 lg:px-8 border-b border-outline-variant/30" id="contactForm">
+    <section class="py-10 sm:py-14 px-3 sm:px-6 lg:px-8 border-b border-outline-variant/30 overflow-x-clip" id="contactForm">
         <div class="max-w-7xl mx-auto">
             <div class="grid lg:grid-cols-2 gap-10 lg:gap-15">
                 <div class="relative" data-aos="fade-right" data-aos-delay="100" data-aos-duration="1000">
@@ -265,42 +260,12 @@
                     </div>
                     <div>
                         <h3 class="text-2xl font-bold text-foreground mb-6">Frequently Asked Questions</h3>
-                        <div class="space-y-4">
-                            <div class="rounded-lg border border-border transition-all duration-300 relative">
-                                <div class="p-6">
-                                    <h4 class="font-bold  mb-2">How long does a typical project take?
-                                    </h4>
-                                    <p class=" text-sm">Project timelines vary based on complexity, but
-                                        most websites take 4-8 weeks from start to finish.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="rounded-lg border border-border transition-all duration-300 relative">
-                                <div class="p-6">
-                                    <h4 class="font-bold  mb-2">Do you provide ongoing support?</h4>
-                                    <p class=" text-sm">Yes, we offer comprehensive maintenance and
-                                        support packages to keep your website running smoothly.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="rounded-lg border border-border transition-all duration-300 relative">
-                                <div class="p-6">
-                                    <h4 class="font-bold  mb-2">What's your development process?</h4>
-                                    <p class=" text-sm">We follow a structured 6-step process: Discovery,
-                                        Planning, Design, Development, Testing, and Launch.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="rounded-lg border border-border transition-all duration-300 relative">
-                                <div class="p-6">
-                                    <h4 class="font-bold  mb-2">Can you work with our existing brand?
-                                    </h4>
-                                    <p class=" text-sm">We can work with your existing brand guidelines
-                                        or help develop new branding.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+                        <x-faq-list :faqs="[
+                            ['question' => 'How long does a typical project take?', 'answer' => 'Project timelines vary based on complexity, but most websites take 4-8 weeks from start to finish.'],
+                            ['question' => 'Do you provide ongoing support?', 'answer' => 'Yes, we offer comprehensive maintenance and support packages to keep your website running smoothly.'],
+                            ['question' => 'What\'s your development process?', 'answer' => 'We follow a structured 6-step process: Discovery, Planning, Design, Development, Testing, and Launch.'],
+                            ['question' => 'Can you work with our existing brand?', 'answer' => 'We can work with your existing brand guidelines or help develop new branding.'],
+                        ]" />
                     </div>
                 </div>
             </div>
@@ -339,18 +304,12 @@
             </div>
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="#contactForm" data-aos="fade-up" data-aos-delay="150" data-aos-duration="800">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}" data-aos="fade-up" data-aos-delay="150"
-                    data-aos-duration="800">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button class="px-7 py-3 rounded-2xl" data-aos="fade-up" data-aos-delay="150" data-aos-duration="800" />
             </div>
         </div>
     </section>

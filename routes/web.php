@@ -22,6 +22,8 @@ Route::view('/portfolio', 'portfolio.index')->name('portfolio');
 
 // Portfolio – project case study pages
 Route::prefix('portfolio')->group(function (): void {
+    Route::view('/sanchay-card-app', 'portfolio.projects.sanchay-app', ['appKey' => 'customer'])->name('portfolio.sanchay-card-app');
+    Route::view('/sanchay-card-staff-app', 'portfolio.projects.sanchay-app', ['appKey' => 'staff'])->name('portfolio.sanchay-card-staff-app');
     Route::view('/attendance-manager', 'portfolio.projects.attendance-manager')->name('portfolio.attendance-manager');
     Route::view('/promofusion360', 'portfolio.projects.promofusion360')->name('portfolio.promofusion360');
     Route::view('/krishna-academy', 'portfolio.projects.krishna-academy')->name('portfolio.krishna-academy');
@@ -34,9 +36,17 @@ Route::prefix('portfolio')->group(function (): void {
     Route::view('/gmj-child-pro', 'portfolio.projects.gmj-child-pro')->name('portfolio.gmj-child-pro');
 });
 
+// Products
+Route::prefix('products')->group(function (): void {
+    Route::view('/', 'products.index')->name('products.index');
+    Route::view('/sanchay-card', 'products.sanchay-card')->name('products.sanchay-card');
+    Route::view('/shift-setu', 'products.shift-setu')->name('products.shift-setu');
+});
+
 // Services
 Route::prefix('services')->group(function (): void {
     Route::view('/', 'services')->name('services.index');
+    Route::view('/mobile-app-development', 'services.mobile-app-development')->name('services.mobile-app-development');
     Route::view('/laravel-development', 'services.laravel-development')->name('services.laravel-development');
     Route::view('/wordpress-development', 'services.wordpress-development')->name('services.wordpress-development');
     Route::view('/ecommerce-development', 'services.ecommerce-development')->name('services.ecommerce-development');

@@ -59,6 +59,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="a project like Growix Smart QR" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -235,68 +236,23 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="a project like Growix Smart QR" class="px-7 py-3 rounded-2xl" />
             </div>
         </div>
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-b border-outline-variant/30">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How does the smart routing logic direct reviews?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        When a customer scans a table QR, they are presented with a rating screen. If they choose 4 or 5 stars, they are routed to the public Google Review page. If they choose 1-3 stars, they are sent to a private contact page.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Can we customize the landing pages for each business table?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. The SaaS console includes color pickers and image upload controls, letting businesses white-label review screens with their custom logos and styling.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How does the notification pipeline dispatch alerts?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Low reviews trigger background jobs that dispatch instant SMS and email notifications to the restaurant manager, giving them the chance to resolve issues before the customer leaves.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Are subscription paywalls handled automatically?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. Razorpay handles payment events. If a user cancels or misses a renewal payment, webhook triggers automatically freeze their active QR redirection pages.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'How does the smart routing logic direct reviews?', 'answer' => 'When a customer scans a table QR, they are presented with a rating screen. If they choose 4 or 5 stars, they are routed to the public Google Review page. If they choose 1-3 stars, they are sent to a private contact page.'],
+        ['question' => 'Can we customize the landing pages for each business table?', 'answer' => 'Yes. The SaaS console includes color pickers and image upload controls, letting businesses white-label review screens with their custom logos and styling.'],
+        ['question' => 'How does the notification pipeline dispatch alerts?', 'answer' => 'Low reviews trigger background jobs that dispatch instant SMS and email notifications to the restaurant manager, giving them the chance to resolve issues before the customer leaves.'],
+        ['question' => 'Are subscription paywalls handled automatically?', 'answer' => 'Yes. Razorpay handles payment events. If a user cancels or misses a renewal payment, webhook triggers automatically freeze their active QR redirection pages.'],
+    ]])
 
     {{-- Related Projects --}}
     <section class="py-24 border-b border-outline-variant/30">

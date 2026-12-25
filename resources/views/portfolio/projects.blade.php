@@ -1,5 +1,16 @@
 {{-- Portfolio Items --}}
 @php
+    // Mobile apps come first; their details live in config/products.php
+    $mobileApps = array_map(fn($app) => [
+        'title' => $app['name'],
+        'category' => 'Mobile Application Development',
+        'link' => route($app['route']),
+        'desc' => $app['summary'],
+        'image' => $app['cover'],
+        'alt' => $app['name'] . ' screens',
+        'tags' => $app['tags'],
+    ], array_values(config('products.apps')));
+
     $staticProjects = [
         [
             'title' => 'Attendance Manager System',
@@ -152,7 +163,7 @@
         ],
     ];
 
-    $projects = array_filter($staticProjects, fn($p) => $p['visible'] ?? true);
+    $projects = array_filter([...$mobileApps, ...$staticProjects], fn($p) => $p['visible'] ?? true);
 @endphp
 
 <section class="py-16 sm:py-20 px-3 sm:px-6 lg:px-8 border-b border-outline-variant/30">
@@ -160,16 +171,16 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10" data-aos="fade-up">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-2">Case studies</p>
-                <h2 class="text-3xl lg:text-4xl font-bold tracking-tight">Selected work across web &amp; software</h2>
+                <h2 class="text-3xl lg:text-4xl font-bold tracking-tight">Selected work across web, mobile &amp; software</h2>
             </div>
             <p class="text-muted-foreground max-w-md">
                 A hand-picked selection from the {{ config('staticdata.projects') }}+ projects we have delivered —
-                Laravel platforms, SaaS products and high-performance WordPress builds.
+                mobile apps, Laravel platforms, SaaS products and high-performance WordPress builds.
             </p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div class="space-y-6 lg:space-y-8">
             @foreach ($projects as $project)
-                <x-product-card :project="$project" />
+                <x-product-card :project="$project" list />
             @endforeach
         </div>
     </div>

@@ -44,11 +44,6 @@
             'link' => route('services.api-development'),
         ],
         [
-            'icon' => 'security',
-            'title' => 'Website speed and security optimization',
-            'description' => 'Fix Core Web Vitals, add caching, and protect your site with malware scanning and firewalls.',
-        ],
-        [
             'icon' => 'tools',
             'title' => 'Website maintenance and support',
             'description' => 'Regular updates, daily cloud backups and uptime monitoring, so your website keeps running after launch.',
@@ -118,8 +113,8 @@
     ];
 
     $testimonials = [
-        ['initials' => 'AT', 'name' => 'Animesh Tripathi', 'role' => 'Founder, Truly Digitally', 'quote' => 'Tejal Digital has been an outstanding development partner, delivering top-notch Laravel applications with reliability and precision.'],
-        ['initials' => 'KK', 'name' => 'Krishna Kant Soni', 'role' => 'Founder, Krishna Academy', 'quote' => 'Built a powerful and seamless LMS platform for us using Laravel. Their expertise, responsiveness, and attention to detail truly exceeded our expectations!'],
+        ['initials' => 'AT', 'name' => 'Animesh Tripathi', 'role' => 'Laravel Development', 'quote' => 'Tejal Digital has been an outstanding development partner, delivering top-notch Laravel applications with reliability and precision.'],
+        ['initials' => 'KK', 'name' => 'Krishna Kant Soni', 'role' => 'LMS Development', 'quote' => 'Built a powerful and seamless LMS platform for us using Laravel. Their expertise, responsiveness, and attention to detail truly exceeded our expectations!'],
     ];
 
     $areas = ['Gomti Nagar', 'Hazratganj', 'Aliganj', 'Indira Nagar', 'Alambagh', 'Mahanagar', 'Aminabad', 'Chowk', 'Jankipuram', 'Rajajipuram', 'Chinhat'];
@@ -255,12 +250,7 @@
                             <x-icons.go class="w-4 h-4" />
                         </x-form.primary-button>
                     </a>
-                    <a href="{{ config('staticdata.whatsapp_url') }}" target="_blank" rel="noopener">
-                        <x-form.secondary-button type="button" class="w-full sm:w-auto justify-center px-6 py-3 rounded-xl text-base border-border bg-card hover:border-primary/40">
-                            <x-icons.whatsapp class="w-5 h-5 text-[#25D366]" />
-                            <span>Chat on WhatsApp</span>
-                        </x-form.secondary-button>
-                    </a>
+                    <x-whatsapp-button topic="a website for my Lucknow business" class="px-6 py-3 rounded-xl text-base" />
                 </div>
             </div>
 
@@ -392,12 +382,15 @@
                     Cost depends on the number of pages, design complexity and features. We share a clear, itemized
                     quote before any work begins, with no hidden charges.
                 </p>
-                <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-6 py-3 rounded-xl">
-                        <span>Get Your Quote</span>
-                        <x-icons.go class="w-4 h-4" />
-                    </x-form.primary-button>
-                </a>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="{{ route('contact') }}">
+                        <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-6 py-3 rounded-xl">
+                            <span>Get Your Quote</span>
+                            <x-icons.go class="w-4 h-4" />
+                        </x-form.primary-button>
+                    </a>
+                    <x-whatsapp-button topic="a website for my Lucknow business" class="px-6 py-3 rounded-xl" />
+                </div>
             </section>
 
             {{-- Testimonials --}}
@@ -445,17 +438,7 @@
             {{-- FAQ --}}
             <section>
                 <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">Frequently asked questions</h2>
-                <div class="space-y-3">
-                    @foreach ($faqs as $faq)
-                        <details class="group rounded-2xl border border-border bg-card px-5 py-4 open:border-primary/40" @if ($loop->first) open @endif>
-                            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
-                                <h3>{{ $faq['question'] }}</h3>
-                                <x-icons.chevron-right class="w-5 h-5 shrink-0 text-primary transition-transform group-open:rotate-90" />
-                            </summary>
-                            <p class="mt-3 text-foreground/75 leading-relaxed">{{ $faq['answer'] }}</p>
-                        </details>
-                    @endforeach
-                </div>
+                <x-faq-list :faqs="$faqs" />
             </section>
         </article>
 
@@ -472,10 +455,7 @@
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}" target="_blank" rel="noopener"
-                    class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-border text-sm font-semibold hover:border-primary/40 transition-colors">
-                    <x-icons.whatsapp class="w-4 h-4 text-[#25D366]" /> Chat on WhatsApp
-                </a>
+                <x-whatsapp-button topic="a website for my Lucknow business" class="w-full py-3 rounded-xl" />
                 <a href="tel:{{ config('staticdata.phone') }}"
                     class="mt-2 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-border text-sm font-semibold hover:border-primary/40 transition-colors">
                     <x-icons.call class="w-4 h-4 text-primary" /> {{ config('staticdata.phone') }}
@@ -505,6 +485,7 @@
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
+                <x-whatsapp-button topic="a website for my Lucknow business" class="px-6 py-3 rounded-xl" />
                 <a href="tel:{{ config('staticdata.phone') }}"
                     class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-white/20 font-medium hover:bg-white/10 transition-colors">
                     <x-icons.call class="w-4 h-4" /> Call {{ config('staticdata.phone') }}

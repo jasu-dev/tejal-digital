@@ -1,12 +1,12 @@
 @extends('layouts.app')
 @section('head')
     <!-- Services Page -->
-    <title>Our Services | Laravel, CRM, WordPress & Web Solutions</title>
+    <title>Our Services | Mobile Apps, Laravel, CRM & WordPress</title>
     <meta name="description"
-        content="Explore Tejal Digital’s services including custom web development, Laravel apps, CRM platforms, WordPress themes, APIs, and e-commerce solutions.">
+        content="Explore Tejal Digital’s services including mobile app development, custom web development, Laravel apps, CRM platforms, WordPress themes, APIs, and e-commerce solutions.">
     <link rel="canonical" href="@siteUrl">
     <meta name="keywords"
-        content="Web Development Services, Laravel Development, WordPress Customization, CRM Development, E-commerce Web Solutions, API Integration, Admin Dashboard Development">
+        content="Mobile App Development, Web Development Services, Laravel Development, WordPress Customization, CRM Development, E-commerce Web Solutions, API Integration, Admin Dashboard Development">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Our Web Development Services | Tejal Digital">
@@ -34,12 +34,20 @@
         "url": "https://tejaldigital.in/",
         "logo": "https://tejaldigital.in/assets/images/logo.svg",
         "sameAs": [
-          "https://www.facebook.com/tejaldigitalworks/",
+          "https://www.facebook.com/tejaldigital",
           "https://www.instagram.com/tejal.digital/",
           "https://www.linkedin.com/in/mrjasudev/"
         ]
       },
       "offers": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Mobile Application Development",
+            "description": "Android and iOS apps for your customers or team, built together with the backend and admin panel that run them."
+          }
+        },
         {
           "@type": "Offer",
           "itemOffered": {
@@ -100,14 +108,6 @@
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Website Speed & Security Optimization",
-            "description": "Boost search engine rankings and shield digital assets by accelerating speed and fixing vulnerabilities."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
             "name": "Ongoing Website & App Maintenance",
             "description": "Prevent unexpected downtime and patch bugs via proactive updates and secure cloud backups."
           }
@@ -138,17 +138,12 @@
 
         <div class="flex flex-col justify-center sm:flex-row gap-4 mt-8">
             <a href="{{ route('contact') }}">
-                <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                     <span>Get a Quote</span>
                     <x-icons.go class="w-4 h-4" />
                 </x-form.primary-button>
             </a>
-            <a href="{{ config('staticdata.whatsapp_url') }}">
-                <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                    <x-icons.whatsapp class="w-4 h-4" />
-                    <span>Chat Now</span>
-                </x-form.secondary-button>
-            </a>
+            <x-whatsapp-button class="px-7 py-3 rounded-2xl" />
         </div>
     </section>
     {{-- Technologies We Use --}}
@@ -156,6 +151,21 @@
     {{-- Services Section --}}
     @php
         $services = [
+            [
+                'icon' => 'mobile',
+                'popular' => true,
+                'link' => route('services.mobile-app-development'),
+                'title' => 'Mobile Application Development',
+                'description' =>
+                    'Android and iOS apps for your customers or team, built together with the backend and admin panel that run them.',
+                'key_points' => [
+                    'Android & iOS apps',
+                    'Backend APIs & admin panel',
+                    'Play Store & App Store launch',
+                    'Payments & push notifications',
+                    'Updates & support after launch',
+                ],
+            ],
             [
                 'icon' => 'laravel',
                 'popular' => true,
@@ -261,20 +271,6 @@
                 ],
             ],
             [
-                'icon' => 'security',
-                'popular' => false,
-                'title' => 'Website Speed & Security Optimization',
-                'description' =>
-                    'Boost search engine rankings and shield digital assets by accelerating speed and fixing vulnerabilities.',
-                'key_points' => [
-                    'Database & server-side caching',
-                    'Core Web Vitals remediation',
-                    'Malware scanning & firewalls',
-                    'Image & asset compression',
-                    'SSL & security header setup',
-                ],
-            ],
-            [
                 'icon' => 'tools',
                 'popular' => false,
                 'title' => 'Ongoing Website & App Maintenance',
@@ -307,7 +303,7 @@
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
                 @foreach ($services as $service)
-                    <div class="rounded-2xl border border-border bg-card transition-all duration-300 group relative overflow-hidden"
+                    <div class="rounded-2xl border border-border bg-card transition-all duration-300 group relative overflow-hidden {{ $loop->last && $loop->iteration % 3 === 1 ? 'lg:col-start-2' : '' }}"
                         data-aos="fade-up" data-aos-delay="{{ $loop->iteration * 100 }}" data-aos-duration="600">
                         @if ($service['popular'])
                             <div class="absolute right-5 top-5">

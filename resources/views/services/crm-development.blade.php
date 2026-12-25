@@ -53,6 +53,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="custom CRM development" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -227,77 +228,24 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="custom CRM development" class="px-7 py-3 rounded-2xl" />
             </div>
         </div>
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-b border-outline-variant/30">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Why should I build a custom CRM/ERP instead of using Salesforce or HubSpot?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Off-the-shelf software charges high monthly per-user licensing fees, which become very expensive as your team expands. They also offer rigid feature structures that force you to adapt your workflows. A custom CRM/ERP has a one-time development cost, allows unlimited users, and matches your business processes exactly.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Can our custom CRM/ERP integrate with tools we already use?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes, absolutely. We design custom API connectors to sync your CRM/ERP with external channels like Outlook/Gmail, payment gateways (Stripe, Razorpay), QuickBooks, marketing tools, and logistics platforms.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Who owns the source code and data of our custom system?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        You do. Once development is finalized and payments are cleared, your business receives 100% intellectual property rights, database ownership, and full source code control.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Is a custom CRM/ERP secure for storing sensitive business data?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Security is our priority. We implement OAuth/JWT authentication, database encryption, rate limiting, secure directory permissions, and SSL/TLS to protect all user logs and client metrics.
-                    </p>
-                </div>
-                <!-- Q5 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How long does it take to build a custom CRM/ERP system?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Depending on operational complexity, module counts, and database sync requirements, custom development typically takes 8 to 14 weeks. We build the platform in clear phases to ensure team testing at each milestone.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'Why should I build a custom CRM/ERP instead of using Salesforce or HubSpot?', 'answer' => 'Off-the-shelf software charges high monthly per-user licensing fees, which become very expensive as your team expands. They also offer rigid feature structures that force you to adapt your workflows. A custom CRM/ERP has a one-time development cost, allows unlimited users, and matches your business processes exactly.'],
+        ['question' => 'Can our custom CRM/ERP integrate with tools we already use?', 'answer' => 'Yes, absolutely. We design custom API connectors to sync your CRM/ERP with external channels like Outlook/Gmail, payment gateways (Stripe, Razorpay), QuickBooks, marketing tools, and logistics platforms.'],
+        ['question' => 'Who owns the source code and data of our custom system?', 'answer' => 'You do. Once development is finalized and payments are cleared, your business receives 100% intellectual property rights, database ownership, and full source code control.'],
+        ['question' => 'Is a custom CRM/ERP secure for storing sensitive business data?', 'answer' => 'Security is our priority. We implement OAuth/JWT authentication, database encryption, rate limiting, secure directory permissions, and SSL/TLS to protect all user logs and client metrics.'],
+        ['question' => 'How long does it take to build a custom CRM/ERP system?', 'answer' => 'Depending on operational complexity, module counts, and database sync requirements, custom development typically takes 8 to 14 weeks. We build the platform in clear phases to ensure team testing at each milestone.'],
+    ]])
 
     {{-- Related Projects --}}
     <section class="py-24 border-b border-outline-variant/30">

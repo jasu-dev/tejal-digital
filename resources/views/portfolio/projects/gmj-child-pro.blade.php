@@ -59,6 +59,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="a project like GMJ Child Pro" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -235,68 +236,23 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="a project like GMJ Child Pro" class="px-7 py-3 rounded-2xl" />
             </div>
         </div>
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-b border-outline-variant/30">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> What are the benefits of a completely JS-free frontend?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        It eliminates script download overhead and main-thread block times. Pages render immediately on mobile devices, even in low-bandwidth regional environments.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Is the child theme compatible with third-party WordPress plugins?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. Because we maintain standard WordPress hooks and Genesis filters, standard plugins (e.g. WooCommerce or contact forms) integrate and operate normally.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How are mobile menu toggles managed without scripts?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        We utilize the CSS checkbox hack. A hidden checkbox element controls the display of the navigation links, providing responsive toggle functionality using CSS selector rules.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How are search queries handled?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        The site redirects search inputs directly to standard WordPress query URLs, utilizing native template loops to display matching results instantly.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'What are the benefits of a completely JS-free frontend?', 'answer' => 'It eliminates script download overhead and main-thread block times. Pages render immediately on mobile devices, even in low-bandwidth regional environments.'],
+        ['question' => 'Is the child theme compatible with third-party WordPress plugins?', 'answer' => 'Yes. Because we maintain standard WordPress hooks and Genesis filters, standard plugins (e.g. WooCommerce or contact forms) integrate and operate normally.'],
+        ['question' => 'How are mobile menu toggles managed without scripts?', 'answer' => 'We utilize the CSS checkbox hack. A hidden checkbox element controls the display of the navigation links, providing responsive toggle functionality using CSS selector rules.'],
+        ['question' => 'How are search queries handled?', 'answer' => 'The site redirects search inputs directly to standard WordPress query URLs, utilizing native template loops to display matching results instantly.'],
+    ]])
 
     {{-- Related Projects --}}
     <section class="py-24 border-b border-outline-variant/30">

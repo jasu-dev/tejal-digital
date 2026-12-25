@@ -50,17 +50,18 @@
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-12">
             <a href="{{ route('portfolio') }}">
                 <x-form.secondary-button type="button"
-                    class="px-7 py-3 rounded-2xl border-border bg-card hover:border-primary/40">
+                    class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl border-border bg-card hover:border-primary/40">
                     <span>Explore Full Portfolio</span>
                     <x-icons.go class="w-4 h-4" />
                 </x-form.secondary-button>
             </a>
             <a href="{{ route('contact') }}">
-                <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                     <span>Discuss a Similar Project</span>
                     <x-icons.go class="w-4 h-4" />
                 </x-form.primary-button>
             </a>
+            <x-whatsapp-button class="px-7 py-3 rounded-2xl" />
         </div>
     </div>
 </section>

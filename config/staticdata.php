@@ -33,6 +33,7 @@ return [
     ],
 
     'services' => [
+        'Mobile Application Development',
         'Custom Website Development (Laravel)',
         'WordPress Website Development',
         'eCommerce Website Development',
@@ -40,7 +41,6 @@ return [
         'Custom CRM & ERP Development',
         'Third-Party API Development & Integration',
         'Corporate & Business Website Development',
-        'Website Speed & Security Optimization',
         'Ongoing Website & App Maintenance',
     ],
 ];

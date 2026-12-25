@@ -3,7 +3,7 @@
     <!-- Portfolio Page -->
     <title>Our Work | Web Development Projects by Tejal Digital</title>
     <meta name="description"
-        content="Browse featured projects from Tejal Digital – custom web apps, Laravel solutions, WordPress development, CRMs, and e-commerce builds.">
+        content="Browse featured projects from Tejal Digital – mobile apps, custom web apps, Laravel solutions, WordPress development, CRMs, and e-commerce builds.">
     <link rel="canonical" href="@siteUrl">
     <meta name="keywords"
         content="Web Portfolio, Web Development Projects, Laravel Work, CRM Showcase, WordPress Projects, E-commerce Examples">
@@ -34,26 +34,21 @@
         </div>
 
         <h1 class="text-4xl md:text-6xl text-center font-bold tracking-tight leading-[1.05] max-w-4xl my-5">
-            Websites & Software We've Built
+            Websites, Apps & Software We've Built
         </h1>
         <p class="text-foreground/80 text-base md:text-lg text-center max-w-2xl leading-relaxed">
-            {{ config('staticdata.projects') }}+ projects for startups, agencies and growing businesses - custom Laravel
-            apps, SaaS platforms, CRMs, eCommerce and lightning-fast WordPress sites.
+            {{ config('staticdata.projects') }}+ projects for startups, agencies and growing businesses - mobile apps,
+            Laravel platforms, SaaS platforms, CRMs, eCommerce and lightning-fast WordPress sites.
         </p>
 
         <div class="flex flex-col justify-center sm:flex-row gap-4 mt-8">
             <a href="{{ route('contact') }}">
-                <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl shadow-lg shadow-primary-500/25">
+                <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl shadow-lg shadow-primary-500/25">
                     <span>Get a Free Project Quote</span>
                     <x-icons.go class="w-4 h-4" />
                 </x-form.primary-button>
             </a>
-            <a href="{{ config('staticdata.whatsapp_url') }}" target="_blank" rel="noopener">
-                <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                    <x-icons.whatsapp class="w-4 h-4" />
-                    <span>Chat with Us</span>
-                </x-form.secondary-button>
-            </a>
+            <x-whatsapp-button class="px-7 py-3 rounded-2xl" />
         </div>
     </section>
     {{-- Stats Section --}}
@@ -80,18 +75,12 @@
             </div>
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}" data-aos="fade-up" data-aos-delay="200"
-                    data-aos-duration="800">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button class="px-7 py-3 rounded-2xl" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800" />
             </div>
         </div>
     </section>

@@ -59,6 +59,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="a project like JixiCloud" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -235,68 +236,23 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="a project like JixiCloud" class="px-7 py-3 rounded-2xl" />
             </div>
         </div>
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-b border-outline-variant/30">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How are live domain searches optimized to prevent timeouts?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Searches use cached responses stored in Redis for up to 10 minutes. When a cache-miss occurs, asynchronous AJAX requests query the registrar API, maintaining sub-second frontend rendering speed.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Does Jixicloud support automated client currency updates?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. Chron schedulers query currency exchange APIs nightly, updating pricing models for international buyers across different billing countries automatically.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> What happens when a user purchases a hosting plan?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        The webhook confirms transaction completion, then notifies the WHMCS registrar gateway. Jixicloud calls cPanel APIs to provision account folders and email login credentials automatically.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Can admins update hosting price matrix elements without modifying the theme?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. The admin dashboard features a custom dynamic product matrix editor, enabling super-admins to modify RAM, disk space, and prices directly in database fields.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'How are live domain searches optimized to prevent timeouts?', 'answer' => 'Searches use cached responses stored in Redis for up to 10 minutes. When a cache-miss occurs, asynchronous AJAX requests query the registrar API, maintaining sub-second frontend rendering speed.'],
+        ['question' => 'Does Jixicloud support automated client currency updates?', 'answer' => 'Yes. Chron schedulers query currency exchange APIs nightly, updating pricing models for international buyers across different billing countries automatically.'],
+        ['question' => 'What happens when a user purchases a hosting plan?', 'answer' => 'The webhook confirms transaction completion, then notifies the WHMCS registrar gateway. Jixicloud calls cPanel APIs to provision account folders and email login credentials automatically.'],
+        ['question' => 'Can admins update hosting price matrix elements without modifying the theme?', 'answer' => 'Yes. The admin dashboard features a custom dynamic product matrix editor, enabling super-admins to modify RAM, disk space, and prices directly in database fields.'],
+    ]])
 
     {{-- Related Projects --}}
     <section class="py-24 border-b border-outline-variant/30">

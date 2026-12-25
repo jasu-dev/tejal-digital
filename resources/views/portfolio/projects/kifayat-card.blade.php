@@ -59,6 +59,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="a project like Kifayat Card" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -235,68 +236,23 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="a project like Kifayat Card" class="px-7 py-3 rounded-2xl" />
             </div>
         </div>
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-b border-outline-variant/30">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Do merchants need special hardware to scan customer cards?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        No. The merchant application runs inside any standard browser (Chrome, Safari) on smartphones, tablets, or laptops, using the native camera feed to read customer QR codes instantly.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How are concurrent point redemptions secured?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Every points transaction is processed inside a database transaction lock. This ensures point values cannot be double-redeemed if scanned on two different registers at the same time.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Can merchants set their own reward rates and points formulas?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. Each tenant merchant dashboard allows owners to configure custom point conversion values (e.g. 1 point per $10 spent) and customize reward tier definitions.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Can customer profiles be searched manually if they forget their card?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. If a customer doesn't have their digital QR card available, store clerks can lookup their profile using their registered phone number on the POS dashboard.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'Do merchants need special hardware to scan customer cards?', 'answer' => 'No. The merchant application runs inside any standard browser (Chrome, Safari) on smartphones, tablets, or laptops, using the native camera feed to read customer QR codes instantly.'],
+        ['question' => 'How are concurrent point redemptions secured?', 'answer' => 'Every points transaction is processed inside a database transaction lock. This ensures point values cannot be double-redeemed if scanned on two different registers at the same time.'],
+        ['question' => 'Can merchants set their own reward rates and points formulas?', 'answer' => 'Yes. Each tenant merchant dashboard allows owners to configure custom point conversion values (e.g. 1 point per $10 spent) and customize reward tier definitions.'],
+        ['question' => 'Can customer profiles be searched manually if they forget their card?', 'answer' => 'Yes. If a customer doesn\'t have their digital QR card available, store clerks can lookup their profile using their registered phone number on the POS dashboard.'],
+    ]])
 
     {{-- Related Projects --}}
     <section class="py-24 border-b border-outline-variant/30">

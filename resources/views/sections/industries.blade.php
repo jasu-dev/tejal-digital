@@ -36,6 +36,13 @@
             'example' => 'Alacritys Interior, Jasol Packers & Movers, JixiCloud',
             'link' => route('portfolio'),
         ],
+        [
+            'icon' => 'fuel',
+            'title' => 'Petrol Pumps & Fuel Stations',
+            'description' => 'Software and mobile apps for fuel sales, shifts, staff attendance and customer loyalty points.',
+            'example' => 'Sanchay Card',
+            'link' => route('products.sanchay-card'),
+        ],
     ];
 @endphp
 

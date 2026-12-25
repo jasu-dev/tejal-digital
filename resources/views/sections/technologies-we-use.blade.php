@@ -1,5 +1,6 @@
 @php
-    $techs = [
+    // Optional when including: 'techs', 'techHeading', 'techIntro', 'class'
+    $techs ??= [
         ['name' => 'HTML', 'icon' => 'html5.svg'],
         ['name' => 'CSS', 'icon' => 'css.svg'],
         ['name' => 'JavaScript', 'icon' => 'js.svg'],
@@ -23,37 +24,21 @@
             <span class="text-xs sm:text-sm font-semibold">Technologies</span>
         </div>
         <h2 class="text-3xl lg:text-5xl font-bold mb-5 tracking-tight">
-            We Build With Modern Tech
+            {{ $techHeading ?? 'We Build With Modern Tech' }}
         </h2>
         <p class="text-md sm:text-lg max-w-3xl mx-auto">
-            A high-performance stack curated for speed, security, and scalability.
+            {{ $techIntro ?? 'A high-performance stack curated for speed, security, and scalability.' }}
         </p>
     </div>
     <div class="max-w-7xl mx-auto mask-edges overflow-hidden select-none">
         <div class="w-full relative">
-            <div class="marquee-inner flex will-change-transform min-w-[200%]">
-                <div class="flex gap-8" id="logo-container">
-                    @php
-                        $techs = [
-                            ['name' => 'HTML', 'icon' => 'html5.svg'],
-                            ['name' => 'CSS', 'icon' => 'css.svg'],
-                            ['name' => 'JavaScript', 'icon' => 'js.svg'],
-                            ['name' => 'jQuery', 'icon' => 'jquery.svg'],
-                            ['name' => 'BootStrap', 'icon' => 'bootstrap.svg'],
-                            ['name' => 'Tailwind', 'icon' => 'tailwind.svg'],
-                            ['name' => 'PHP', 'icon' => 'php.svg'],
-                            ['name' => 'WordPress', 'icon' => 'wordpress.svg'],
-                            ['name' => 'Laravel', 'icon' => 'laravel.svg'],
-                            ['name' => 'CodeIgniter', 'icon' => 'codeigniter.svg'],
-                            ['name' => 'MySQL', 'icon' => 'mysql.svg'],
-                            ['name' => 'MongoDB', 'icon' => 'mongodb.svg'],
-                        ];
-                    @endphp
+            <div class="marquee-inner flex w-max will-change-transform">
+                <div class="flex">
                     @foreach (array_merge($techs, $techs) as $tech)
-                        <div class="flex items-center gap-4 px-6 py-4 rounded-2xl">
+                        <div class="flex shrink-0 items-center gap-4 px-6 py-4 mr-8 rounded-2xl" @if ($loop->index >= count($techs)) aria-hidden="true" @endif>
                             <img src="{{ asset('assets/icons/' . $tech['icon']) }}" alt="{{ $tech['name'] }}"
-                                class="w-8 h-8" />
-                            <span class="font-medium">{{ $tech['name'] }}</span>
+                                class="w-8 h-8 object-contain" />
+                            <span class="font-medium whitespace-nowrap">{{ $tech['name'] }}</span>
                         </div>
                     @endforeach
                 </div>

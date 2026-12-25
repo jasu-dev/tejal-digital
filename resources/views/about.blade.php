@@ -40,13 +40,14 @@
 
         <div class="flex flex-col justify-center sm:flex-row gap-4 mt-8">
             <a href="{{ route('contact') }}">
-                <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                     <span>Start Your Project</span>
                     <x-icons.go class="w-4 h-4" />
                 </x-form.primary-button>
             </a>
+            <x-whatsapp-button class="px-7 py-3 rounded-2xl" />
             <a href="{{ route('portfolio') }}">
-                <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
+                <x-form.secondary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                     <x-icons.play class="w-4 h-4" />
                     <span>View Our Work</span>
                 </x-form.secondary-button>

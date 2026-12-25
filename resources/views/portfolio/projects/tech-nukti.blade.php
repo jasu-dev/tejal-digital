@@ -59,6 +59,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="a project like Tech Nukti" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -235,68 +236,23 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="a project like Tech Nukti" class="px-7 py-3 rounded-2xl" />
             </div>
         </div>
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-b border-outline-variant/30">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Why did you build a custom theme instead of using speed plugins?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Speed optimization plugins act as a temporary fix for bloated code. Hand-coding the theme removes the primary source of bloat entirely, maintaining perfect speed marks permanently.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Is this custom theme compatible with WooCommerce?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. Because we follow clean standard WordPress hooks and template loops, WooCommerce hooks integrate seamlessly, keeping store products optimized.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Do we need paid caching plugins like WP Rocket with this?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        No. The site runs at sub-second speeds natively. A simple free server-level cache layer (like Redis or Nginx FastCGI) is more than sufficient.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Does this theme support Yoast or RankMath SEO plugins?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes, standard SEO plugins work perfectly. The theme is programmed to let SEO plugins control meta properties, while providing correct structured schema fallback codes automatically.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'Why did you build a custom theme instead of using speed plugins?', 'answer' => 'Speed optimization plugins act as a temporary fix for bloated code. Hand-coding the theme removes the primary source of bloat entirely, maintaining perfect speed marks permanently.'],
+        ['question' => 'Is this custom theme compatible with WooCommerce?', 'answer' => 'Yes. Because we follow clean standard WordPress hooks and template loops, WooCommerce hooks integrate seamlessly, keeping store products optimized.'],
+        ['question' => 'Do we need paid caching plugins like WP Rocket with this?', 'answer' => 'No. The site runs at sub-second speeds natively. A simple free server-level cache layer (like Redis or Nginx FastCGI) is more than sufficient.'],
+        ['question' => 'Does this theme support Yoast or RankMath SEO plugins?', 'answer' => 'Yes, standard SEO plugins work perfectly. The theme is programmed to let SEO plugins control meta properties, while providing correct structured schema fallback codes automatically.'],
+    ]])
 
     {{-- Related Projects --}}
     <section class="py-24 border-b border-outline-variant/30">

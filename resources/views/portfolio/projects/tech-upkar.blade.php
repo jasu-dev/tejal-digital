@@ -59,6 +59,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="a project like TechUpkar" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -235,68 +236,23 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="a project like TechUpkar" class="px-7 py-3 rounded-2xl" />
             </div>
         </div>
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-b border-outline-variant/30">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How do preloaded fonts improve theme loading times?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        By hosting font files locally and using link preloads in the document head, the browser downloads font assets immediately, avoiding layout shifts (CLS) and flashing unstyled text.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Do dynamic ad units degrade Core Web Vitals speed scores?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Normally yes, due to shifts and execution blocks. We solve this by pre-allocating exact CSS container heights for active ad units, preventing visual layout jumps during ad-script downloads.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Are schema markups configured natively?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. The theme injects native JSON-LD metadata for articles, author blocks, and breadcrumbs, making it crawlable for search crawlers without using heavy SEO plugins.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Can we change site widgets and sidebars in the WP admin panel?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. Custom sidebar containers are registered through WordPress widgets API, giving admins full editing control from the Appearance settings.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'How do preloaded fonts improve theme loading times?', 'answer' => 'By hosting font files locally and using link preloads in the document head, the browser downloads font assets immediately, avoiding layout shifts (CLS) and flashing unstyled text.'],
+        ['question' => 'Do dynamic ad units degrade Core Web Vitals speed scores?', 'answer' => 'Normally yes, due to shifts and execution blocks. We solve this by pre-allocating exact CSS container heights for active ad units, preventing visual layout jumps during ad-script downloads.'],
+        ['question' => 'Are schema markups configured natively?', 'answer' => 'Yes. The theme injects native JSON-LD metadata for articles, author blocks, and breadcrumbs, making it crawlable for search crawlers without using heavy SEO plugins.'],
+        ['question' => 'Can we change site widgets and sidebars in the WP admin panel?', 'answer' => 'Yes. Custom sidebar containers are registered through WordPress widgets API, giving admins full editing control from the Appearance settings.'],
+    ]])
 
     {{-- Related Projects --}}
     <section class="py-24 border-b border-outline-variant/30">

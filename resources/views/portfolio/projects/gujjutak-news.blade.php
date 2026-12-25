@@ -59,6 +59,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="a project like Gujjutak News" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -235,68 +236,23 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="a project like Gujjutak News" class="px-7 py-3 rounded-2xl" />
             </div>
         </div>
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-b border-outline-variant/30">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How does Redis cache help handle high concurrency traffic?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Rather than querying database tables for every page hit, Laravel pulls pre-rendered article structures from Redis memory. This reduces database operations, maintaining uptime during high traffic events.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> What format does the Google News sitemap use?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        It conforms to the official Google News XML sitemap schema, including publication tags, release timestamps, and specific language keys, allowing news to index in search results within minutes.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Can we change ad slots configurations from the dashboard?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. The custom CMS includes a dedicated ad settings section where admins can paste Google AdSense or HTML iframe script blocks, immediately updating site advertisement zones.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Are social media previews configured automatically?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. When an article is saved, the portal generates Open Graph meta properties. If no preview image is supplied, the category vector fallback is automatically injected in OG tags.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'How does Redis cache help handle high concurrency traffic?', 'answer' => 'Rather than querying database tables for every page hit, Laravel pulls pre-rendered article structures from Redis memory. This reduces database operations, maintaining uptime during high traffic events.'],
+        ['question' => 'What format does the Google News sitemap use?', 'answer' => 'It conforms to the official Google News XML sitemap schema, including publication tags, release timestamps, and specific language keys, allowing news to index in search results within minutes.'],
+        ['question' => 'Can we change ad slots configurations from the dashboard?', 'answer' => 'Yes. The custom CMS includes a dedicated ad settings section where admins can paste Google AdSense or HTML iframe script blocks, immediately updating site advertisement zones.'],
+        ['question' => 'Are social media previews configured automatically?', 'answer' => 'Yes. When an article is saved, the portal generates Open Graph meta properties. If no preview image is supplied, the category vector fallback is automatically injected in OG tags.'],
+    ]])
 
     {{-- Related Projects --}}
     <section class="py-24 border-b border-outline-variant/30">

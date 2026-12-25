@@ -53,6 +53,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="SaaS development" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -227,77 +228,24 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="SaaS development" class="px-7 py-3 rounded-2xl" />
             </div>
         </div>
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-b border-outline-variant/30">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> What is the difference between single-tenant and multi-tenant SaaS architecture?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Single-tenant systems host dedicated software and database instances for each customer, offering ultimate isolation but higher hosting costs. Multi-tenant systems share infrastructure while logically partitioning data, keeping maintenance simple and cost-efficient.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Which subscription gateway should I use for global SaaS billing?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Stripe is the industry standard for custom integrations, providing billing pipelines and portal features. If you need a Merchant of Record to handle global sales tax compliance, Paddle or Lemon Squeezy are excellent options.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Can you help us design and develop a SaaS MVP (Minimum Viable Product)?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes, we specialize in MVP development. We help narrow your feature set to core value-adds, enabling you to launch quickly, collect real user feedback, and test market fit before making major investments.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Who owns the source code and IP for the custom SaaS application?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        You receive 100% intellectual property rights, database ownership, and full source code control once milestones are cleared, allowing you to scale or exit without vendor dependencies.
-                    </p>
-                </div>
-                <!-- Q5 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How do you handle tenant data security and privacy?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        We enforce secure database query partitioning, encrypted configuration variables, JWT session tokens, HTTPS protocols, and strict access controls to ensure complete customer isolation.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'What is the difference between single-tenant and multi-tenant SaaS architecture?', 'answer' => 'Single-tenant systems host dedicated software and database instances for each customer, offering ultimate isolation but higher hosting costs. Multi-tenant systems share infrastructure while logically partitioning data, keeping maintenance simple and cost-efficient.'],
+        ['question' => 'Which subscription gateway should I use for global SaaS billing?', 'answer' => 'Stripe is the industry standard for custom integrations, providing billing pipelines and portal features. If you need a Merchant of Record to handle global sales tax compliance, Paddle or Lemon Squeezy are excellent options.'],
+        ['question' => 'Can you help us design and develop a SaaS MVP (Minimum Viable Product)?', 'answer' => 'Yes, we specialize in MVP development. We help narrow your feature set to core value-adds, enabling you to launch quickly, collect real user feedback, and test market fit before making major investments.'],
+        ['question' => 'Who owns the source code and IP for the custom SaaS application?', 'answer' => 'You receive 100% intellectual property rights, database ownership, and full source code control once milestones are cleared, allowing you to scale or exit without vendor dependencies.'],
+        ['question' => 'How do you handle tenant data security and privacy?', 'answer' => 'We enforce secure database query partitioning, encrypted configuration variables, JWT session tokens, HTTPS protocols, and strict access controls to ensure complete customer isolation.'],
+    ]])
 
     {{-- Related Projects --}}
     <section class="py-24 border-b border-outline-variant/30">

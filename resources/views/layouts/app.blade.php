@@ -24,7 +24,7 @@
                 "logo": "https://tejaldigital.in/assets/images/logo.svg",
                 "description": "Tejal Digital is a full-service web development agency offering Laravel, WordPress, CRM, e-commerce, and API development services.",
                 "sameAs": [
-                    "https://www.facebook.com/tejaldigitalworks/",
+                    "https://www.facebook.com/tejaldigital",
                     "https://www.instagram.com/tejal.digital/",
                     "https://www.linkedin.com/in/mrjasudev/"
                 ]
@@ -52,7 +52,7 @@
 <body class="min-h-screen bg-background text-foreground">
     <nav
         class="sticky top-0 z-50 bg-white/50 backdrop-blur-xl px-6 md:px-12 lg:px-24 xl:px-40 py-4 flex items-center justify-between relative">
-        <a href="{{ url('/') }}">
+        <a href="{{ url('/') }}" class="shrink-0">
             <img src="{{ asset('assets/images/logo.svg') }}" alt="Tejal Digital" class="h-7 w-auto" />
         </a>
 
@@ -64,6 +64,8 @@
                 class="px-4 py-1.5 rounded-full text-sm transition-colors text-zinc-500 hover:text-zinc-400 @activeDesktopLink('about')">About</a>
             <a href="{{ route('services.index') }}"
                 class="px-4 py-1.5 rounded-full text-sm transition-colors text-zinc-500 hover:text-zinc-400 @activeDesktopLink('services.*')">Services</a>
+            <a href="{{ route('products.index') }}"
+                class="px-4 py-1.5 rounded-full text-sm transition-colors text-zinc-500 hover:text-zinc-400 @activeDesktopLink('products.*')">Products</a>
             <a href="{{ route('portfolio') }}"
                 class="px-4 py-1.5 rounded-full text-sm transition-colors text-zinc-500 hover:text-zinc-400 @activeDesktopLink('portfolio')">Portfolio</a>
             <a href="{{ route('contact') }}"
@@ -71,14 +73,21 @@
         </div>
 
         <!-- Desktop CTA Button -->
-        <a href="{{ route('contact') }}" class="hidden md:flex">
-            <x-form.primary-button type="button" class="rounded-full">
-                Get a Free Quote
-                <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center">
-                    <x-icons.go class="w-4 h-4 text-foreground" />
-                </span>
-            </x-form.primary-button>
-        </a>
+        <div class="hidden lg:flex items-center gap-2 shrink-0">
+            <a href="{{ route('contact') }}" class="flex shrink-0">
+                <x-form.primary-button type="button" class="rounded-full">
+                    Get a Free Quote
+                    <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center">
+                        <x-icons.go class="w-4 h-4 text-foreground" />
+                    </span>
+                </x-form.primary-button>
+            </a>
+            <div class="hidden xl:block">
+                <x-whatsapp-button class="w-11 h-11 rounded-full" title="Chat on WhatsApp">
+                    <span class="sr-only">Chat on WhatsApp</span>
+                </x-whatsapp-button>
+            </div>
+        </div>
 
         <!-- Mobile Hamburger -->
         <button id="hamburger" onclick="toggleMenu()"
@@ -95,18 +104,21 @@
             <a href="{{ route('about') }}" class="block px-4 py-2.5 rounded-lg text-sm @activeMobileLink('about')">About</a>
             <a href="{{ route('services.index') }}"
                 class="block px-4 py-2.5 rounded-lg text-sm @activeMobileLink('services')">Services</a>
+            <a href="{{ route('products.index') }}"
+                class="block px-4 py-2.5 rounded-lg text-sm @activeMobileLink('products.*')">Products</a>
             <a href="{{ route('portfolio') }}"
                 class="block px-4 py-2.5 rounded-lg text-sm @activeMobileLink('portfolio')">Portfolio</a>
             <a href="{{ route('contact') }}"
                 class="block px-4 py-2.5 rounded-lg text-sm @activeMobileLink('contact')">Contact</a>
-            <a href="{{ route('contact') }}" class="block">
-                <x-form.primary-button type="button" class="rounded-full">
+            <a href="{{ route('contact') }}" class="block mt-2">
+                <x-form.primary-button type="button" class="w-full justify-center rounded-full">
                     Get a Free Quote
                     <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center">
                         <x-icons.go class="w-4 h-4 text-foreground" />
                     </span>
                 </x-form.primary-button>
             </a>
+            <x-whatsapp-button class="mt-2 px-5 py-2.5 rounded-full" />
         </div>
     </nav>
 
@@ -125,7 +137,7 @@
                     Website and custom software development for businesses that want to grow - from Laravel web apps and SaaS to WordPress and eCommerce.
                 </p>
                 <div class="flex space-x-4">
-                    <a href="https://www.facebook.com/tejaldigitalworks/"
+                    <a href="https://www.facebook.com/tejaldigital"
                         class="text-gray-400 hover:text-amber-500 transition-colors">
                         <x-icons.facebook class="h-5 w-5" />
                     </a>
@@ -137,6 +149,19 @@
                         class="text-gray-400 hover:text-amber-500 transition-colors">
                         <x-icons.instagram class="h-5 w-5" />
                     </a>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <img src="{{ asset('assets/images/msme-logo.png') }}" alt="MSME Registered" class="h-10 w-auto bg-background rounded-md"/>
+                    @if (config('staticdata.udyam_number') || config('staticdata.gstin'))
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            @if (config('staticdata.udyam_number'))
+                                Udyam Reg. No.: <span class="text-gray-300">{{ config('staticdata.udyam_number') }}</span>
+                            @endif
+                            @if (config('staticdata.gstin'))
+                                <br>GSTIN: <span class="text-gray-300">{{ config('staticdata.gstin') }}</span>
+                            @endif
+                        </p>
+                    @endif
                 </div>
             </div>
             <div class="flex flex-col">
@@ -151,11 +176,17 @@
                         href="{{ route('portfolio') }}">Portfolio</a>
                     <a class="text-gray-300 hover:text-primary-500 transition-colors text-sm"
                         href="{{ route('services.index') }}">Services</a>
+                    <a class="text-gray-300 hover:text-primary-500 transition-colors text-sm"
+                        href="{{ route('products.index') }}">Products</a>
                 </div>
             </div>
             <div class="flex flex-col">
                 <div class="flex flex-col text-sm space-y-2.5">
                     <h2 class="text-lg font-bold mb-5 text-white">Services</h2>
+                    <a href="{{ route('services.mobile-app-development') }}"
+                        class="text-gray-300 hover:text-primary-500 transition-colors text-sm">
+                        Mobile App Development
+                    </a>
                     <a href="{{ route('services.laravel-development') }}"
                         class="text-gray-300 hover:text-primary-500 transition-colors text-sm">
                         Laravel Web App Development
@@ -213,28 +244,15 @@
             </div>
 
         </div>
-        <div class="flex flex-wrap items-center justify-center sm:justify-between gap-5 py-6 sm:py-4 border-t mt-6 border-white/10">
-            <div class="flex flex-wrap items-center justify-center gap-4">
-                <img src="{{ asset('assets/images/msme-logo.png') }}" alt="MSME Registered" class="h-10 w-auto bg-background rounded-md"/>
-                @if (config('staticdata.udyam_number') || config('staticdata.gstin'))
-                    <p class="text-xs text-gray-400 leading-relaxed">
-                        @if (config('staticdata.udyam_number'))
-                            Udyam Reg. No.: <span class="text-gray-300">{{ config('staticdata.udyam_number') }}</span>
-                        @endif
-                        @if (config('staticdata.gstin'))
-                            <br>GSTIN: <span class="text-gray-300">{{ config('staticdata.gstin') }}</span>
-                        @endif
-                    </p>
-                @endif
-            </div>
+        <div class="flex flex-wrap items-center justify-center sm:justify-between gap-5 pt-6 pb-24 border-t mt-6 border-white/10">
+            <p>
+                Copyright {{ date('Y') }} © Tejal Digital. All Rights Reserved.
+            </p>
             <nav aria-label="Legal" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-gray-300">
                 <a href="{{ route('legal.privacy') }}" class="hover:text-primary-500 transition-colors">Privacy Policy</a>
                 <a href="{{ route('legal.terms') }}" class="hover:text-primary-500 transition-colors">Terms &amp; Conditions</a>
                 <a href="{{ route('legal.refund') }}" class="hover:text-primary-500 transition-colors">Refund Policy</a>
             </nav>
-            <p>
-                Copyright {{ date('Y') }} © Tejal Digital. All Rights Reserved.
-            </p>
         </div>
     </footer>
 

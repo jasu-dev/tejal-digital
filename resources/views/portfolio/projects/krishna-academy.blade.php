@@ -59,6 +59,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="a project like Krishna Academy LMS" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -235,68 +236,23 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="a project like Krishna Academy LMS" class="px-7 py-3 rounded-2xl" />
             </div>
         </div>
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-b border-outline-variant/30">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How are streaming videos protected from direct downloads?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Course videos are stored in private Cloud storage. The player requests short-lived signed URLs generated on the server. Once the signature expires, the direct media link becomes invalid.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Can the quiz system support multiple-choice and written answers?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. Multiple-choice and true/false questions are graded automatically by the Laravel core engine. Descriptive questions can be reviewed and manually graded by teachers in the Admin dashboard.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How do course certifications stay secure and verifiable?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Every certificate PDF is generated with a unique MD5 hash recorded in our database. Third parties can query this hash on a public validation URL to verify certificate authenticity.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How does the platform handle payment transaction failures?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Our integration with Razorpay webhooks verifies transaction signatures. If a network interruption occurs, the webhook retries in the background, ensuring course access is provisioned as soon as payment settles.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'How are streaming videos protected from direct downloads?', 'answer' => 'Course videos are stored in private Cloud storage. The player requests short-lived signed URLs generated on the server. Once the signature expires, the direct media link becomes invalid.'],
+        ['question' => 'Can the quiz system support multiple-choice and written answers?', 'answer' => 'Yes. Multiple-choice and true/false questions are graded automatically by the Laravel core engine. Descriptive questions can be reviewed and manually graded by teachers in the Admin dashboard.'],
+        ['question' => 'How do course certifications stay secure and verifiable?', 'answer' => 'Every certificate PDF is generated with a unique MD5 hash recorded in our database. Third parties can query this hash on a public validation URL to verify certificate authenticity.'],
+        ['question' => 'How does the platform handle payment transaction failures?', 'answer' => 'Our integration with Razorpay webhooks verifies transaction signatures. If a network interruption occurs, the webhook retries in the background, ensuring course access is provisioned as soon as payment settles.'],
+    ]])
 
     {{-- Related Projects --}}
     <section class="py-24 border-b border-outline-variant/30">

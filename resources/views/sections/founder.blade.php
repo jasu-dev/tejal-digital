@@ -52,12 +52,7 @@
             </blockquote>
 
             <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-                <a href="{{ config('staticdata.whatsapp_url') }}" target="_blank" rel="noopener">
-                    <x-form.primary-button type="button" class="px-6 py-3 rounded-2xl shadow-lg shadow-primary-500/25">
-                        <x-icons.whatsapp class="w-4 h-4" />
-                        <span>Talk to {{ $firstName }} Directly</span>
-                    </x-form.primary-button>
-                </a>
+                <x-whatsapp-button class="px-6 py-3 rounded-2xl">Talk to {{ $firstName }} Directly</x-whatsapp-button>
                 @if ($socials)
                     <div class="flex items-center gap-2">
                         @foreach ($socials as $network => $url)

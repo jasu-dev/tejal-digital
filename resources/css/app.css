@@ -92,6 +92,57 @@
 .marquee-inner {
     animation: marqueeScroll 20s linear infinite;
 }
+/* Testimonials: pauses on hover or keyboard focus; becomes a plain swipeable row for reduced motion */
+.testimonial-track {
+    animation: marqueeScroll 40s linear infinite;
+}
+.testimonial-track-reverse {
+    animation-direction: reverse;
+}
+.testimonial-row:hover .testimonial-track,
+.testimonial-row:focus-within .testimonial-track {
+    animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+    .testimonial-track {
+        animation: none;
+    }
+    .testimonial-copy {
+        display: none;
+    }
+    .testimonial-row {
+        overflow-x: auto;
+        mask-image: none;
+    }
+}
+/* Alternating section backgrounds on every page. The first section (hero) and the last (contact) keep their own look.
+   White sections get grey cards, grey sections keep white cards. */
+main > section:not(:first-of-type, :last-of-type) {
+    border-block-width: 0;
+    background-color: var(--color-background);
+}
+main > section:nth-of-type(even):not(:last-of-type),
+main article > section:nth-of-type(odd):not([class*='bg-']) {
+    --color-background: #fff;
+    --color-card: oklch(97.65% 0.0054 275);
+    background-color: var(--color-background);
+}
+/* Location pages: sections sit beside a sidebar, so the white ones are panels (edge to edge on phones) */
+main article > section:nth-of-type(odd):not([class*='bg-']) {
+    margin-inline: -1rem;
+    padding: 2rem 1rem;
+}
+@media (min-width: 40rem) {
+    main article > section:nth-of-type(odd):not([class*='bg-']) {
+        margin-inline: -1.5rem;
+        padding: 2rem 1.5rem;
+    }
+}
+@media (min-width: 64rem) {
+    main article > section:nth-of-type(odd):not([class*='bg-']) {
+        border-radius: 1.5rem;
+    }
+}
 ::-webkit-scrollbar {
     width: 4px;
 }

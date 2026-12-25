@@ -14,18 +14,12 @@
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a href="{{ route('contact') }}" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800">
-                <x-form.primary-button type="button" class="px-7 py-3.5 rounded-2xl text-base shadow-lg shadow-primary-500/25">
+                <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3.5 rounded-2xl text-base shadow-lg shadow-primary-500/25">
                     <span>Get Free Consultation</span>
                     <x-icons.go class="w-4 h-4" />
                 </x-form.primary-button>
             </a>
-            <a href="{{ config('staticdata.whatsapp_url') }}" target="_blank" rel="noopener" data-aos="fade-up"
-                data-aos-delay="100" data-aos-duration="800">
-                <x-form.secondary-button type="button" class="px-7 py-3.5 rounded-2xl text-base">
-                    <x-icons.whatsapp class="w-5 h-5" />
-                    <span>Chat on WhatsApp</span>
-                </x-form.secondary-button>
-            </a>
+            <x-whatsapp-button class="px-7 py-3.5 rounded-2xl text-base" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800" />
         </div>
         <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-8 text-sm text-foreground/70">
             <li class="flex items-center gap-1.5"><x-icons.check class="w-4 h-4 text-primary" /> No-obligation quote</li>

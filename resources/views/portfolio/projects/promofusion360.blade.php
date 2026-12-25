@@ -59,6 +59,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="a project like PromoFusion360" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -235,77 +236,24 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}" class="flex">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="a project like PromoFusion360" class="px-7 py-3 rounded-2xl" />
             </div>
         </div>
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-b border-outline-variant/30">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How does the multi-level referral system track commissions?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        It uses a recursive database schema mapping parent-child relationships. When a user purchases a plan, the system traverses up to 3 levels, calculating specific percentages and dispatching payouts via queues.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Why integrate dual payment gateways?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        To provide redundancy. If Cashfree encounters temporary network issues, the UPI router handles transaction deposits automatically, maintaining 99.9% platform availability.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How do you prevent users from creating fake referral accounts?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        We deploy device fingerprinting, tracking browser footprints, cookies, IP coordinate checks, and email verification. Multiple accounts matching critical tracking footprints are flagged.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> What tools are used to monitor server performance?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        We utilize Laravel Horizon to monitor queue execution health, coupled with performance diagnostics, to ensure background tasks complete under 500ms.
-                    </p>
-                </div>
-                <!-- Q5 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Can commission plans be customized dynamically by admins?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. The custom super-admin console includes configuration sliders to adjust commission rates, plan costs, and withdrawal boundaries without altering the source code.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'How does the multi-level referral system track commissions?', 'answer' => 'It uses a recursive database schema mapping parent-child relationships. When a user purchases a plan, the system traverses up to 3 levels, calculating specific percentages and dispatching payouts via queues.'],
+        ['question' => 'Why integrate dual payment gateways?', 'answer' => 'To provide redundancy. If Cashfree encounters temporary network issues, the UPI router handles transaction deposits automatically, maintaining 99.9% platform availability.'],
+        ['question' => 'How do you prevent users from creating fake referral accounts?', 'answer' => 'We deploy device fingerprinting, tracking browser footprints, cookies, IP coordinate checks, and email verification. Multiple accounts matching critical tracking footprints are flagged.'],
+        ['question' => 'What tools are used to monitor server performance?', 'answer' => 'We utilize Laravel Horizon to monitor queue execution health, coupled with performance diagnostics, to ensure background tasks complete under 500ms.'],
+        ['question' => 'Can commission plans be customized dynamically by admins?', 'answer' => 'Yes. The custom super-admin console includes configuration sliders to adjust commission rates, plan costs, and withdrawal boundaries without altering the source code.'],
+    ]])
 
     {{-- Related Projects --}}
     <section class="py-24 border-b border-outline-variant/30">

@@ -54,6 +54,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="Laravel development" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -256,76 +257,23 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}" data-aos="fade-up" data-aos-delay="100"
-                    data-aos-duration="800">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="Laravel development" class="px-7 py-3 rounded-2xl" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800" />
             </div>
         </div>
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-b border-outline-variant/30">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-laravel">Q.</span> Why should I choose Laravel over other PHP frameworks?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Laravel stands out because of its elegant syntax, robust built-in security features, excellent
-                        documentation, and extensive ecosystem (like Forge, Vapor, and Nova). It significantly reduces
-                        development time while ensuring top-tier application performance.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-laravel">Q.</span> How much does a Laravel web development project cost?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        The cost of <strong class="font-medium">Laravel application development</strong>
-                        depends entirely on the scope, complexity, integrated features, and timeline of your project. We
-                        offer customized pricing models to fit both startup budgets and enterprise demands. Contact us for a
-                        detailed breakdown.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-laravel">Q.</span> Can you migrate my existing website to Laravel?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes, absolutely. We specialize in migrating legacy PHP applications, CodeIgniter, or WordPress sites
-                        over to Laravel smoothly, ensuring complete data integrity and zero data loss.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-laravel">Q.</span> Will I have full ownership of the source code?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. Once the project is completed and payment milestones are cleared, you will own 100% of the
-                        source code, intellectual property rights, and documentation.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'Why should I choose Laravel over other PHP frameworks?', 'answer' => 'Laravel stands out because of its elegant syntax, robust built-in security features, excellent documentation, and extensive ecosystem (like Forge, Vapor, and Nova). It significantly reduces development time while ensuring top-tier application performance.'],
+        ['question' => 'How much does a Laravel web development project cost?', 'answer' => 'The cost of Laravel application development depends entirely on the scope, complexity, integrated features, and timeline of your project. We offer customized pricing models to fit both startup budgets and enterprise demands. Contact us for a detailed breakdown.'],
+        ['question' => 'Can you migrate my existing website to Laravel?', 'answer' => 'Yes, absolutely. We specialize in migrating legacy PHP applications, CodeIgniter, or WordPress sites over to Laravel smoothly, ensuring complete data integrity and zero data loss.'],
+        ['question' => 'Will I have full ownership of the source code?', 'answer' => 'Yes. Once the project is completed and payment milestones are cleared, you will own 100% of the source code, intellectual property rights, and documentation.'],
+    ]])
 
     {{-- Related Projects --}}
     <section class="py-24 border-b border-outline-variant/30">

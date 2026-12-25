@@ -35,12 +35,20 @@
                     "url": "https://tejaldigital.in/",
                     "logo": "https://tejaldigital.in/assets/images/logo.svg",
                     "sameAs": [
-                    "https://www.facebook.com/tejaldigitalworks/",
+                    "https://www.facebook.com/tejaldigital",
                     "https://www.instagram.com/tejal.digital/",
                     "https://www.linkedin.com/in/mrjasudev/"
                     ]
                 },
                 "offers": [
+                    {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Mobile Application Development",
+                        "description": "Android and iOS apps for your customers or team, built together with the backend and admin panel that run them."
+                    }
+                    },
                     {
                     "@type": "Offer",
                     "itemOffered": {
@@ -101,14 +109,6 @@
                     "@type": "Offer",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": "Website Speed & Security Optimization",
-                        "description": "Boost search engine rankings and shield digital assets by accelerating speed and fixing vulnerabilities."
-                    }
-                    },
-                    {
-                    "@type": "Offer",
-                    "itemOffered": {
-                        "@type": "Service",
                         "name": "Ongoing Website & App Maintenance",
                         "description": "Prevent unexpected downtime and patch bugs via proactive updates and secure cloud backups."
                     }
@@ -122,9 +122,6 @@
     {{-- Hero Section --}}
     @include('home.sections.hero')
 
-    {{-- Stats Section --}}
-    @include('home.sections.stats')
-
     {{-- Recent Work Slider --}}
     @include('sections.projects-slider')
 
@@ -132,6 +129,7 @@
     @include('home.sections.services')
 
     {{-- Featured Projects Section --}}
+    @include('sections.products')
     @include('home.sections.projects')
 
     {{-- Why Choose Us + Lead Section --}}
@@ -151,6 +149,9 @@
 
     {{-- Technologies We Use Section --}}
     @include('sections.technologies-we-use')
+
+    {{-- FAQs Section --}}
+    @include('home.sections.faqs')
 
     {{-- Contact Section --}}
     @include('sections.contact')

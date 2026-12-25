@@ -1,6 +1,21 @@
 @php
     $services = [
         [
+            'icon' => 'mobile',
+            'popular' => true,
+            'link' => route('services.mobile-app-development'),
+            'title' => 'Mobile Application Development',
+            'description' =>
+                'Android and iOS apps for your customers or team, built together with the backend and admin panel that run them.',
+            'key_points' => [
+                'Android & iOS apps',
+                'Backend APIs & admin panel',
+                'Play Store & App Store launch',
+                'Payments & push notifications',
+                'Updates & support after launch',
+            ],
+        ],
+        [
             'icon' => 'laravel',
             'popular' => true,
             'link' => route('services.laravel-development'),
@@ -105,20 +120,6 @@
             ],
         ],
         [
-            'icon' => 'security',
-            'popular' => false,
-            'title' => 'Website Speed & Security Optimization',
-            'description' =>
-                'Boost search engine rankings and shield digital assets by accelerating speed and fixing vulnerabilities.',
-            'key_points' => [
-                'Database & server-side caching',
-                'Core Web Vitals remediation',
-                'Malware scanning & firewalls',
-                'Image & asset compression',
-                'SSL & security header setup',
-            ],
-        ],
-        [
             'icon' => 'tools',
             'popular' => false,
             'title' => 'Ongoing Website & App Maintenance',
@@ -146,13 +147,13 @@
                 Website &amp; Software Development, <span class="text-gradient">End to End</span>
             </h2>
             <p class="text-md sm:text-lg text-muted-foreground max-w-3xl mx-auto">
-                From a fast business website to a multi-tenant SaaS platform - one team handles strategy, design,
+                From a fast business website to a mobile app or SaaS platform - one team handles strategy, design,
                 development, launch and long-term support.
             </p>
         </div>
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach ($services as $service)
-                <div class="rounded-2xl border border-border bg-card transition-all duration-300 group relative overflow-hidden flex flex-col hover:border-primary/40 hover:shadow-xl hover:shadow-primary-500/5 hover:-translate-y-0.5"
+                <div class="rounded-2xl border border-border bg-card transition-all duration-300 group relative overflow-hidden flex flex-col hover:border-primary/40 hover:shadow-xl hover:shadow-primary-500/5 hover:-translate-y-0.5 {{ $loop->last && $loop->iteration % 3 === 1 ? 'lg:col-start-2' : '' }}"
                     data-aos="fade-up" data-aos-delay="{{ $loop->iteration * 50 }}" data-aos-duration="600">
                     @if ($service['popular'])
                         <div class="absolute right-5 top-5">

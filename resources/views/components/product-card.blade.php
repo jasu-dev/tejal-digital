@@ -1,14 +1,15 @@
 @props([
     'project' => [],
+    'list' => false, // true: wide row with the image on the left (stacks on phones)
 ])
 {{--
     Optional trust fields: 'client' (client / business name), 'live_url' (public site), 'result' (one measurable outcome).
     Each is only shown when filled in.
 --}}
 <article data-aos="fade-up" data-aos-duration="1000"
-    class="relative rounded-3xl group border border-border bg-card overflow-hidden flex flex-col transition-all duration-500 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary-500/10 hover:-translate-y-1">
+    class="relative rounded-3xl group border border-border bg-card overflow-hidden flex flex-col {{ $list ? 'md:flex-row' : '' }} transition-all duration-500 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary-500/10 hover:-translate-y-1">
 
-    <div class="relative aspect-[16/10] overflow-hidden bg-zinc-100 border-b border-border">
+    <div class="relative aspect-[16/10] overflow-hidden bg-zinc-100 border-b border-border {{ $list ? 'md:w-2/5 md:shrink-0 md:self-start md:m-4 md:mr-0 md:rounded-2xl md:border' : '' }}">
         <img src="{{ asset($project['image']) }}" alt="{{ $project['alt'] ?? $project['title'] }}" loading="lazy"
             class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
         @if (!empty($project['category']))
@@ -21,7 +22,7 @@
     </div>
 
     {{-- Content Area --}}
-    <div class="p-6 flex flex-col flex-1">
+    <div class="p-6 flex flex-col flex-1 min-w-0 {{ $list ? 'lg:p-8' : '' }}">
         @if (!empty($project['client']))
             <p class="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">Client: {{ $project['client'] }}</p>
         @endif
@@ -39,7 +40,7 @@
             </p>
         @endif
 
-        <p class="text-sm text-muted-foreground leading-relaxed mb-5 line-clamp-3">
+        <p class="text-sm text-muted-foreground leading-relaxed mb-5 {{ $list ? 'lg:text-base' : 'line-clamp-3' }}">
             {{ $project['desc'] }}
         </p>
         @if (!empty($project['tags']))

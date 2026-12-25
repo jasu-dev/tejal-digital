@@ -47,7 +47,7 @@
                         specialized, secure, and exceptionally fast e-commerce architectures optimized across layout
                         visibility metrics to grow your digital margins.
                     </p>
-                    <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex flex-wrap gap-4">
                         <a href="{{ route('contact') }}">
                             <x-form.primary-button type="button" class="rounded-full">
                                 Start Your Project
@@ -56,6 +56,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="eCommerce website development" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -289,18 +290,12 @@
                     <div class="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="{{ route('contact') }}" data-aos="fade-up" data-aos-delay="100"
                             data-aos-duration="800">
-                            <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                            <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                                 <span>Get Free Consultation</span>
                                 <x-icons.go class="w-4 h-4" />
                             </x-form.primary-button>
                         </a>
-                        <a href="{{ config('staticdata.whatsapp_url') }}" data-aos="fade-up" data-aos-delay="100"
-                            data-aos-duration="800">
-                            <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                                <x-icons.whatsapp class="w-5 h-5" />
-                                <span>Chat on WhatsApp</span>
-                            </x-form.secondary-button>
-                        </a>
+                        <x-whatsapp-button topic="eCommerce website development" class="px-7 py-3 rounded-2xl" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800" />
                     </div>
                 </div>
             </div>
@@ -443,77 +438,13 @@
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-t border-outline-variant/20 bg-card/10">
-        <div class="max-w-4xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-foreground">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="bg-card p-6 sm:p-8 rounded-2xl border border-border relative overflow-hidden">
-                    <h3 class="text-lg font-bold text-foreground mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How do I decide the best platform for eCommerce web
-                        development?
-                    </h3>
-                    <p class=" pl-6 text-sm sm:text-base leading-relaxed">
-                        It depends entirely on your catalog size and workflow. <span
-                            class="text-foreground font-medium">Shopify</span> is ideal for rapid launches with zero
-                        infrastructure management burdens. <span class="text-foreground font-medium">WooCommerce</span>
-                        works perfectly for brands wanting full layout customization and data ownership via WordPress. For
-                        complex enterprise workflows or custom logic rules, a standalone <span
-                            class="text-foreground font-medium">Laravel build</span> offers absolute scalability.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="bg-card p-6 sm:p-8 rounded-2xl border border-border relative overflow-hidden">
-                    <h3 class="text-lg font-bold text-foreground mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How long does it take to develop an eCommerce website?
-                    </h3>
-                    <p class=" pl-6 text-sm sm:text-base leading-relaxed">
-                        Standard custom builds configured on Shopify or WooCommerce typically scale across 4 to 6 weeks.
-                        Deeply integrated B2B marketplaces, custom multi-vendor platforms, or bespoke corporate Laravel
-                        infrastructure require 12 to 16 weeks depending on integration data complexities.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="bg-card p-6 sm:p-8 rounded-2xl border border-border relative overflow-hidden">
-                    <h3 class="text-lg font-bold text-foreground mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Do you offer eCommerce website hosting?
-                    </h3>
-                    <p class=" pl-6 text-sm sm:text-base leading-relaxed">
-                        We help deploy your application to optimal high-speed environments. For Shopify, hosting runs
-                        natively on their infrastructure. For WooCommerce and Laravel platforms, we configure scalable cloud
-                        environments (AWS, DigitalOcean, or Google Cloud) to maintain fast performance during holiday
-                        traffic spikes.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="bg-card p-6 sm:p-8 rounded-2xl border border-border relative overflow-hidden">
-                    <h3 class="text-lg font-bold text-foreground mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Is it possible to integrate my existing CRM or inventory
-                        system with the new eCommerce site?
-                    </h3>
-                    <p class=" pl-6 text-sm sm:text-base leading-relaxed">
-                        Yes. We build custom API sync bridges linking your front-end store directly with existing legacy
-                        tools, HubSpot CRM pipelines, external logistics systems, and accounting tools to keep operations
-                        synchronized automatically.
-                    </p>
-                </div>
-                <!-- Q5 -->
-                <div class="bg-card p-6 sm:p-8 rounded-2xl border border-border relative overflow-hidden">
-                    <h3 class="text-lg font-bold text-foreground mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Will my eCommerce website be mobile-friendly?
-                    </h3>
-                    <p class=" pl-6 text-sm sm:text-base leading-relaxed">
-                        Absolutely. Over 60% of all global online traffic purchases via mobile screens. Every digital store
-                        we deploy utilizes mobile-first design practices, ensuring search engine indexability and
-                        frictionless checkout workflows for mobile shoppers.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'How do I decide the best platform for eCommerce web development?', 'answer' => 'It depends entirely on your catalog size and workflow. Shopify is ideal for rapid launches with zero infrastructure management burdens. WooCommerce works perfectly for brands wanting full layout customization and data ownership via WordPress. For complex enterprise workflows or custom logic rules, a standalone Laravel build offers absolute scalability.'],
+        ['question' => 'How long does it take to develop an eCommerce website?', 'answer' => 'Standard custom builds configured on Shopify or WooCommerce typically scale across 4 to 6 weeks. Deeply integrated B2B marketplaces, custom multi-vendor platforms, or bespoke corporate Laravel infrastructure require 12 to 16 weeks depending on integration data complexities.'],
+        ['question' => 'Do you offer eCommerce website hosting?', 'answer' => 'We help deploy your application to optimal high-speed environments. For Shopify, hosting runs natively on their infrastructure. For WooCommerce and Laravel platforms, we configure scalable cloud environments (AWS, DigitalOcean, or Google Cloud) to maintain fast performance during holiday traffic spikes.'],
+        ['question' => 'Is it possible to integrate my existing CRM or inventory system with the new eCommerce site?', 'answer' => 'Yes. We build custom API sync bridges linking your front-end store directly with existing legacy tools, HubSpot CRM pipelines, external logistics systems, and accounting tools to keep operations synchronized automatically.'],
+        ['question' => 'Will my eCommerce website be mobile-friendly?', 'answer' => 'Absolutely. Over 60% of all global online traffic purchases via mobile screens. Every digital store we deploy utilizes mobile-first design practices, ensuring search engine indexability and frictionless checkout workflows for mobile shoppers.'],
+    ]])
 
     {{-- Footer Contact Include --}}
     @include('sections.contact')

@@ -47,7 +47,7 @@
                         WordPress web development agency, we build high-converting, custom digital experiences tailored
                         specifically to scale your business.
                     </p>
-                    <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex flex-wrap gap-4">
                         <a href="{{ route('contact') }}">
                             <x-form.primary-button type="button" class="rounded-full">
                                 Start Your Project
@@ -56,6 +56,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="WordPress development" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -272,18 +273,12 @@
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="{{ route('contact') }}" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800">
-                            <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                            <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                                 <span>Get Free Consultation</span>
                                 <x-icons.go class="w-4 h-4" />
                             </x-form.primary-button>
                         </a>
-                        <a href="{{ config('staticdata.whatsapp_url') }}" data-aos="fade-up" data-aos-delay="100"
-                            data-aos-duration="800">
-                            <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                                <x-icons.whatsapp class="w-5 h-5" />
-                                <span>Chat on WhatsApp</span>
-                            </x-form.secondary-button>
-                        </a>
+                        <x-whatsapp-button topic="WordPress development" class="px-7 py-3 rounded-2xl" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800" />
                     </div>
                 </div>
             </div>
@@ -371,48 +366,11 @@
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-t border-outline-variant/20 bg-card/10">
-        <div class="max-w-4xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-foreground">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="bg-card p-6 sm:p-8 rounded-2xl border border-border relative overflow-hidden">
-                    <h3 class="text-lg font-bold text-foreground mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Will my custom WordPress site be slow?
-                    </h3>
-                    <p class=" pl-6 text-sm sm:text-base leading-relaxed">
-                        No. Pre-made templates load unneeded scripts, causing them to slow down. Our developers custom-build
-                        clean, lightweight code frameworks, reducing bloat to achieve excellent scores on Google PageSpeed
-                        Insights.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="bg-card p-6 sm:p-8 rounded-2xl border border-border relative overflow-hidden">
-                    <h3 class="text-lg font-bold text-foreground mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Can you securely migrate my existing website to WordPress?
-                    </h3>
-                    <p class=" pl-6 text-sm sm:text-base leading-relaxed">
-                        Yes. We manage database migrations from platforms like Drupal, Joomla, Shopify, or custom HTML
-                        architectures into WordPress seamlessly, protecting URL structures and historical database records
-                        while keeping SEO intact.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="bg-card p-6 sm:p-8 rounded-2xl border border-border relative overflow-hidden">
-                    <h3 class="text-lg font-bold text-foreground mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Who owns the website after development wraps up?
-                    </h3>
-                    <p class=" pl-6 text-sm sm:text-base leading-relaxed">
-                        You do. Upon completing milestones and finalizing payments, your business retains 100% full
-                        intellectual ownership of the code, themes, plugins, and hosting server setups.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'Will my custom WordPress site be slow?', 'answer' => 'No. Pre-made templates load unneeded scripts, causing them to slow down. Our developers custom-build clean, lightweight code frameworks, reducing bloat to achieve excellent scores on Google PageSpeed Insights.'],
+        ['question' => 'Can you securely migrate my existing website to WordPress?', 'answer' => 'Yes. We manage database migrations from platforms like Drupal, Joomla, Shopify, or custom HTML architectures into WordPress seamlessly, protecting URL structures and historical database records while keeping SEO intact.'],
+        ['question' => 'Who owns the website after development wraps up?', 'answer' => 'You do. Upon completing milestones and finalizing payments, your business retains 100% full intellectual ownership of the code, themes, plugins, and hosting server setups.'],
+    ]])
 
 
 

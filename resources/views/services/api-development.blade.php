@@ -53,6 +53,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="API development" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -227,77 +228,24 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="API development" class="px-7 py-3 rounded-2xl" />
             </div>
         </div>
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-b border-outline-variant/30">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> What is the difference between REST APIs and SOAP APIs?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        REST APIs are stateless, lightweight, and typically exchange JSON data over HTTP, making them ideal for mobile apps and modern web systems. SOAP APIs are protocol-based, XML-only, and strictly structured, often preferred for legacy enterprise systems requiring ACID compliance.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How do you secure APIs from unauthorized access?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        We implement multiple security layers, including HTTPS (SSL/TLS), OAuth 2.0 or JWT (JSON Web Tokens) for user authorization, API keys for client verification, CORS policies, input validation/sanitization, and strict rate-limiting to prevent brute force and DDoS attacks.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> Can you integrate APIs with legacy business systems?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes, absolutely. We regularly build API wrappers and custom connectors for outdated monolithic software, legacy databases, or proprietary ERPs, allowing modern web interfaces and third-party apps to securely interact with them.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How do you document the APIs you build?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        We use industry-standard tools like Swagger and OpenAPI to generate interactive, self-documenting developer portals. We also provide Postman collections, example request/response payloads, and clear error code documentation to make integration effortless.
-                    </p>
-                </div>
-                <!-- Q5 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-primary">Q.</span> How do you handle API versioning for ongoing changes?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        We use URI versioning (e.g., /v1/, /v2/) or custom request headers to manage API versions. This ensures that when we introduce updates or deprecations, existing clients continue to function perfectly without breaking.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'What is the difference between REST APIs and SOAP APIs?', 'answer' => 'REST APIs are stateless, lightweight, and typically exchange JSON data over HTTP, making them ideal for mobile apps and modern web systems. SOAP APIs are protocol-based, XML-only, and strictly structured, often preferred for legacy enterprise systems requiring ACID compliance.'],
+        ['question' => 'How do you secure APIs from unauthorized access?', 'answer' => 'We implement multiple security layers, including HTTPS (SSL/TLS), OAuth 2.0 or JWT (JSON Web Tokens) for user authorization, API keys for client verification, CORS policies, input validation/sanitization, and strict rate-limiting to prevent brute force and DDoS attacks.'],
+        ['question' => 'Can you integrate APIs with legacy business systems?', 'answer' => 'Yes, absolutely. We regularly build API wrappers and custom connectors for outdated monolithic software, legacy databases, or proprietary ERPs, allowing modern web interfaces and third-party apps to securely interact with them.'],
+        ['question' => 'How do you document the APIs you build?', 'answer' => 'We use industry-standard tools like Swagger and OpenAPI to generate interactive, self-documenting developer portals. We also provide Postman collections, example request/response payloads, and clear error code documentation to make integration effortless.'],
+        ['question' => 'How do you handle API versioning for ongoing changes?', 'answer' => 'We use URI versioning (e.g., /v1/, /v2/) or custom request headers to manage API versions. This ensures that when we introduce updates or deprecations, existing clients continue to function perfectly without breaking.'],
+    ]])
 
     {{-- Related Projects --}}
     <section class="py-24 border-b border-outline-variant/30">

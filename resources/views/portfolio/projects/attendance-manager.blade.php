@@ -59,6 +59,7 @@
                                 </span>
                             </x-form.primary-button>
                         </a>
+                        <x-whatsapp-button topic="a project like Attendance Manager" class="rounded-full px-5 py-2.5" />
                     </div>
                 </div>
                 <div class="relative">
@@ -235,68 +236,23 @@
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-7 py-3 rounded-2xl">
+                    <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-7 py-3 rounded-2xl">
                         <span>Get Free Consultation</span>
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}">
-                    <x-form.secondary-button type="button" class="px-7 py-3 rounded-2xl">
-                        <x-icons.whatsapp class="w-5 h-5" />
-                        <span>Chat on WhatsApp</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="a project like Attendance Manager" class="px-7 py-3 rounded-2xl" />
             </div>
         </div>
     </section>
 
     <!-- FAQs Section -->
-    <section class="py-24 border-b border-outline-variant/30">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-6">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Q1 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-laravel">Q.</span> How accurate is the geo-fencing check?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        It uses the browser's high-accuracy HTML5 geolocation API, which queries GPS, cell towers, and Wi-Fi networks, typically achieving accuracy within 5 to 15 meters.
-                    </p>
-                </div>
-                <!-- Q2 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-laravel">Q.</span> Does this require installing a native iOS or Android app?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        No. We engineered the attendance portal as a Progressive Web Application (PWA). Employees can check in directly from Safari or Chrome on their mobile phones.
-                    </p>
-                </div>
-                <!-- Q3 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-laravel">Q.</span> How is data privacy handled with the selfie verification?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Captured selfies are securely stored in private cloud directories and only displayed to authorized managers on the secure admin console for audit purposes.
-                    </p>
-                </div>
-                <!-- Q4 -->
-                <div class="p-6 rounded-2xl border border-border bg-card">
-                    <h3 class="text-lg font-bold mb-3 flex items-start gap-2">
-                        <span class="text-laravel">Q.</span> Can we define multiple office locations or branches?
-                    </h3>
-                    <p class="text-sm leading-relaxed">
-                        Yes. The system has a multi-branch capability, allowing super admins to define distinct geographic bounds and radiuses for each branch.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('sections.faqs', ['faqs' => [
+        ['question' => 'How accurate is the geo-fencing check?', 'answer' => 'It uses the browser\'s high-accuracy HTML5 geolocation API, which queries GPS, cell towers, and Wi-Fi networks, typically achieving accuracy within 5 to 15 meters.'],
+        ['question' => 'Does this require installing a native iOS or Android app?', 'answer' => 'No. We engineered the attendance portal as a Progressive Web Application (PWA). Employees can check in directly from Safari or Chrome on their mobile phones.'],
+        ['question' => 'How is data privacy handled with the selfie verification?', 'answer' => 'Captured selfies are securely stored in private cloud directories and only displayed to authorized managers on the secure admin console for audit purposes.'],
+        ['question' => 'Can we define multiple office locations or branches?', 'answer' => 'Yes. The system has a multi-branch capability, allowing super admins to define distinct geographic bounds and radiuses for each branch.'],
+    ]])
 
     {{-- Related Projects --}}
     <section class="py-24 border-b border-outline-variant/30">

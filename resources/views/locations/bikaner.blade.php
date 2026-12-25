@@ -50,11 +50,6 @@
             'description' => 'Slow, outdated or not mobile-friendly? We redesign while protecting your Google rankings: old URLs are redirected, content is migrated and everything is tested before switching over.',
         ],
         [
-            'icon' => 'security',
-            'title' => 'Website speed and performance optimisation',
-            'description' => 'Caching, image compression, code clean-up and server tuning to pass Google\'s Core Web Vitals. A faster site helps rankings and keeps visitors long enough to enquire.',
-        ],
-        [
             'icon' => 'plugin',
             'title' => 'Third-party API integration',
             'description' => 'Payment gateways, SMS and WhatsApp APIs, shipping partners, Google Maps and accounting software. Our Jixicloud project pulls live domain pricing through third-party APIs.',
@@ -172,8 +167,8 @@
     ];
 
     $testimonials = [
-        ['initials' => 'AT', 'name' => 'Animesh Tripathi', 'role' => 'Founder, Truly Digitally', 'quote' => 'Tejal Digital has been an outstanding development partner, delivering top-notch Laravel applications with reliability and precision.'],
-        ['initials' => 'KK', 'name' => 'Krishna Kant Soni', 'role' => 'Founder, Krishna Academy', 'quote' => 'Built a powerful and seamless LMS platform for us using Laravel. Their expertise, responsiveness, and attention to detail truly exceeded our expectations!'],
+        ['initials' => 'AT', 'name' => 'Animesh Tripathi', 'role' => 'Laravel Development', 'quote' => 'Tejal Digital has been an outstanding development partner, delivering top-notch Laravel applications with reliability and precision.'],
+        ['initials' => 'KK', 'name' => 'Krishna Kant Soni', 'role' => 'LMS Development', 'quote' => 'Built a powerful and seamless LMS platform for us using Laravel. Their expertise, responsiveness, and attention to detail truly exceeded our expectations!'],
     ];
 
     $areas = ['Kote Gate', 'KEM Road', 'Station Road', 'Rani Bazar', 'Gangashahar', 'Jai Narayan Vyas Colony', 'Sadul Ganj', 'Pawanpuri', 'Bichhwal Industrial Area', 'Karni Industrial Area'];
@@ -336,12 +331,7 @@
                             <x-icons.go class="w-4 h-4" />
                         </x-form.primary-button>
                     </a>
-                    <a href="{{ config('staticdata.whatsapp_url') }}" target="_blank" rel="noopener">
-                        <x-form.secondary-button type="button" class="w-full sm:w-auto justify-center px-6 py-3 rounded-xl text-base border-border bg-card hover:border-primary/40">
-                            <x-icons.whatsapp class="w-5 h-5 text-[#25D366]" />
-                            <span>Chat on WhatsApp</span>
-                        </x-form.secondary-button>
-                    </a>
+                    <x-whatsapp-button topic="a website for my Bikaner business" class="px-6 py-3 rounded-xl text-base" />
                 </div>
             </div>
 
@@ -414,12 +404,15 @@
                         </div>
                     @endforeach
                 </div>
-                <a href="{{ route('contact') }}" class="inline-block mt-6">
-                    <x-form.primary-button type="button" class="px-6 py-3 rounded-xl">
-                        <span>Discuss Your Website Requirements</span>
-                        <x-icons.go class="w-4 h-4" />
-                    </x-form.primary-button>
-                </a>
+                <div class="flex flex-col sm:flex-row gap-3 mt-6">
+                    <a href="{{ route('contact') }}">
+                        <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-6 py-3 rounded-xl">
+                            <span>Discuss Your Website Requirements</span>
+                            <x-icons.go class="w-4 h-4" />
+                        </x-form.primary-button>
+                    </a>
+                    <x-whatsapp-button topic="a website for my Bikaner business" class="px-6 py-3 rounded-xl" />
+                </div>
             </section>
 
             {{-- Why a website --}}
@@ -479,12 +472,7 @@
                         </div>
                     @endforeach
                 </div>
-                <a href="{{ config('staticdata.whatsapp_url') }}" target="_blank" rel="noopener" class="inline-block mt-6">
-                    <x-form.secondary-button type="button" class="px-6 py-3 rounded-xl border-border bg-card hover:border-primary/40">
-                        <x-icons.whatsapp class="w-5 h-5 text-[#25D366]" />
-                        <span>Talk Directly to Our Developers</span>
-                    </x-form.secondary-button>
-                </a>
+                <x-whatsapp-button topic="a website for my Bikaner business" class="mt-6 px-6 py-3 rounded-xl">Talk Directly to Our Developers</x-whatsapp-button>
             </section>
 
             {{-- Process --}}
@@ -580,12 +568,15 @@
                     owns the domain and hosting, whether the design is a shared template, what happens when a plugin
                     breaks, and what year two costs. We are happy to review any quote you have received, with no obligation.
                 </p>
-                <a href="{{ route('contact') }}">
-                    <x-form.primary-button type="button" class="px-6 py-3 rounded-xl">
-                        <span>Get Your Quote</span>
-                        <x-icons.go class="w-4 h-4" />
-                    </x-form.primary-button>
-                </a>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="{{ route('contact') }}">
+                        <x-form.primary-button type="button" class="w-full sm:w-auto justify-center px-6 py-3 rounded-xl">
+                            <span>Get Your Quote</span>
+                            <x-icons.go class="w-4 h-4" />
+                        </x-form.primary-button>
+                    </a>
+                    <x-whatsapp-button topic="a website for my Bikaner business" class="px-6 py-3 rounded-xl" />
+                </div>
             </section>
 
             {{-- Maintenance --}}
@@ -626,17 +617,7 @@
             {{-- FAQ --}}
             <section>
                 <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">Frequently asked questions</h2>
-                <div class="space-y-3">
-                    @foreach ($faqs as $faq)
-                        <details class="group rounded-2xl border border-border bg-card px-5 py-4 open:border-primary/40" @if ($loop->first) open @endif>
-                            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
-                                <h3>{{ $faq['question'] }}</h3>
-                                <x-icons.chevron-right class="w-5 h-5 shrink-0 text-primary transition-transform group-open:rotate-90" />
-                            </summary>
-                            <p class="mt-3 text-foreground/75 leading-relaxed">{{ $faq['answer'] }}</p>
-                        </details>
-                    @endforeach
-                </div>
+                <x-faq-list :faqs="$faqs" />
             </section>
         </article>
 
@@ -653,10 +634,7 @@
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}" target="_blank" rel="noopener"
-                    class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-border text-sm font-semibold hover:border-primary/40 transition-colors">
-                    <x-icons.whatsapp class="w-4 h-4 text-[#25D366]" /> Chat on WhatsApp
-                </a>
+                <x-whatsapp-button topic="a website for my Bikaner business" class="w-full py-3 rounded-xl" />
                 <a href="tel:{{ config('staticdata.phone') }}"
                     class="mt-2 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-border text-sm font-semibold hover:border-primary/40 transition-colors">
                     <x-icons.call class="w-4 h-4 text-primary" /> {{ config('staticdata.phone') }}
@@ -689,10 +667,7 @@
                         <x-icons.go class="w-4 h-4" />
                     </x-form.primary-button>
                 </a>
-                <a href="{{ config('staticdata.whatsapp_url') }}" target="_blank" rel="noopener"
-                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-white/20 font-medium hover:bg-white/10 transition-colors">
-                    <x-icons.whatsapp class="w-4 h-4" /> WhatsApp Us
-                </a>
+                <x-whatsapp-button topic="a website for my Bikaner business" class="px-6 py-3 rounded-xl" />
             </div>
         </div>
     </section>
